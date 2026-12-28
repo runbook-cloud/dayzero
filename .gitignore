@@ -1,0 +1,25 @@
+# learner workspaces, runtime state, and private notes
+work/
+.state/
+private/
+
+# terraform / opentofu state and caches
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# build output
+/bin/
+/dist/
+
+# test and coverage artefacts
+*.test
+*.out
+coverage.*
+
+# editor and OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.claude/settings.local.json
