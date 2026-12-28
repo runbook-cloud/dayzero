@@ -4,7 +4,7 @@ title: "Build a three-node HA Kubernetes control plane from scratch"
 track: core
 level: advanced
 hours: "6-8"
-status: planned
+status: ready
 language: mixed
 needs:
   docker: false

@@ -62,7 +62,7 @@
 |---:|---|---|---|---|---|---|
 | 1 | `fleet-health` | Ready | PASS | PASS | ~1.67 GiB | 1 `kind` host + 3 `vcluster-oss` control planes + `wren-health` |
 | 2 | `write-a-controller` | Ready | PASS | PASS | ~587 MiB | Single-node `kind` + `wren-operator` |
-| 3 | `cluster-from-scratch` | Planned | - | - | - | - |
+| 3 | `cluster-from-scratch` | Ready | PASS | Pending push | ~2.19 GiB used (6 GiB VM alloc) | 3 x 2 GiB Lima VMs (`cp1`..`cp3`), HA K8s `v1.37.4` from scratch |
 | 4 | `pod-network-by-hand` | Planned | - | - | - | - |
 | 5 | `thousand-nodes` | Planned | - | - | - | - |
 | 6 | `fleet-rollout` | Planned | - | - | - | - |
