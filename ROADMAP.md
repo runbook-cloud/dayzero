@@ -56,6 +56,45 @@
   - Lab 29: `self-service-platform` (CNPA, CNPE; includes storage tiers/quotas, OpenCost + HPA/PDB scaling, Flux-reconciled infrastructure, multi-tenant RBAC/PSA/API audit trail, and a 5-fault platform incident break-fix drill)
   - Lab 30: `tools-you-have-never-used` (CNPE; split into sequential `ROUND=1` and `ROUND=2` environments so each 2-hour, 17-task round fits comfortably within 16 GB RAM while covering Flagger, Linkerd, OPA Gatekeeper, standalone OPA, Tekton, and the rest of the official 15-tool CNPE stack)
 
+## Progress
+
+| # | Lab | Status | Verify | CI | Measured Memory | Notes |
+|---:|---|---|---|---|---|---|
+| 1 | `fleet-health` | Ready | PASS | PASS | ~1.67 GiB | 1 `kind` host + 3 `vcluster-oss` control planes + `wren-health` |
+| 2 | `write-a-controller` | Ready | PASS | PASS | ~587 MiB | Single-node `kind` + `wren-operator` |
+| 3 | `cluster-from-scratch` | Planned | - | - | - | - |
+| 4 | `pod-network-by-hand` | Planned | - | - | - | - |
+| 5 | `thousand-nodes` | Planned | - | - | - | - |
+| 6 | `fleet-rollout` | Planned | - | - | - | - |
+| 7 | `slo-and-alerts` | Planned | - | - | - | - |
+| 8 | `safe-canary` | Planned | - | - | - | - |
+| 9 | `gitops-from-zero` | Planned | - | - | - | - |
+| 10 | `share-the-gpus` | Planned | - | - | - | - |
+| 11 | `two-sites-one-service` | Planned | - | - | - | - |
+| 12 | `game-day` | Planned | - | - | - | - |
+| 13 | `triage-assistant` | Planned | - | - | - | - |
+| 14 | `commit-to-cluster` | Planned | - | - | - | - |
+| 15 | `job-runner` | Planned | - | - | - | - |
+| 16 | `edge-proxy` | Planned | - | - | - | - |
+| 17 | `store-that-survives` | Planned | - | - | - | - |
+| 18 | `clusters-as-code` | Planned | - | - | - | - |
+| 19 | `metrics-that-answer-questions` | Planned | - | - | - | - |
+| 20 | `one-request-many-signals` | Planned | - | - | - | - |
+| 21 | `jobs-as-graphs` | Planned | - | - | - | - |
+| 22 | `two-ways-to-reconcile` | Planned | - | - | - | - |
+| 23 | `trust-between-services` | Planned | - | - | - | - |
+| 24 | `traffic-under-control` | Planned | - | - | - | - |
+| 25 | `network-with-identity` | Planned | - | - | - | - |
+| 26 | `two-clusters-one-network` | Planned | - | - | - | - |
+| 27 | `rules-that-enforce-themselves` | Planned | - | - | - | - |
+| 28 | `portal-for-developers` | Planned | - | - | - | - |
+| 29 | `self-service-platform` | Planned | - | - | - | - |
+| 30 | `tools-you-have-never-used` | Planned | - | - | - | - |
+
+### Must test on Mac
+
+- None
+
 ## System Design Rounds (14 Total)
 
 Run any ready design round with `make design NAME=<slug>` and ask clarifying questions in a second terminal with `make design-ask NAME=<slug> TOPIC="<keyword>"`.
@@ -63,16 +102,16 @@ Run any ready design round with `make design NAME=<slug>` and ask clarifying que
 | # | Design Slug | Title | Matching Lab(s) | Status |
 |---:|---|---|---|---|
 | 1 | `upgrade-thousand-clusters` | Upgrade 1,000 Kubernetes clusters safely | `fleet-rollout`, `fleet-health` | Ready |
-| 2 | `multi-region-metrics` | A metrics platform for many regions | `slo-and-alerts`, `metrics-that-answer-questions` | Planned |
-| 3 | `long-term-log-platform` | A log platform with cheap long-term storage | `slo-and-alerts`, `one-request-many-signals` | Planned |
-| 4 | `global-traffic-edge` | Global traffic routing and an edge network | `two-sites-one-service`, `edge-proxy` | Planned |
+| 2 | `multi-region-metrics` | A metrics platform for many regions | `slo-and-alerts`, `metrics-that-answer-questions` | Ready |
+| 3 | `long-term-log-platform` | A log platform with cheap long-term storage | `slo-and-alerts`, `one-request-many-signals` | Ready |
+| 4 | `global-traffic-edge` | Global traffic routing and an edge network | `two-sites-one-service`, `edge-proxy` | Ready |
 | 5 | `distributed-cron-scheduler` | A distributed scheduler for timed jobs | `job-runner` | Ready |
-| 6 | `video-sharing-backend` | A video-sharing backend | `edge-proxy`, `store-that-survives` | Planned |
-| 7 | `shared-gpu-platform` | A shared GPU platform for training and serving models | `share-the-gpus`, `jobs-as-graphs` | Planned |
-| 8 | `low-latency-order-system` | A low-latency order system that must not lose an order | `store-that-survives`, `edge-proxy` | Planned |
-| 9 | `internal-deployment-platform` | An internal deployment platform for hundreds of teams | `self-service-platform`, `portal-for-developers`, `commit-to-cluster` | Planned |
-| 10 | `rate-limiting-service` | A rate-limiting service | `edge-proxy`, `traffic-under-control` | Planned |
-| 11 | `fleet-cert-secret-rotation` | Certificate and secret rotation across a fleet | `trust-between-services`, `fleet-rollout` | Planned |
-| 12 | `regulated-payment-dr` | Disaster recovery for a regulated payment system | `cluster-from-scratch`, `game-day`, `two-sites-one-service` | Planned |
-| 13 | `alerting-oncall-platform` | An alerting and on-call platform | `slo-and-alerts`, `triage-assistant`, `metrics-that-answer-questions` | Planned |
-| 14 | `safe-config-feature-flags` | Safe configuration and feature-flag delivery | `safe-canary`, `two-ways-to-reconcile`, `fleet-rollout` | Planned |
+| 6 | `video-sharing-backend` | A video-sharing backend | `edge-proxy`, `store-that-survives` | Ready |
+| 7 | `shared-gpu-platform` | A shared GPU platform for training and serving models | `share-the-gpus`, `jobs-as-graphs` | Ready |
+| 8 | `low-latency-order-system` | A low-latency order system that must not lose an order | `store-that-survives`, `edge-proxy` | Ready |
+| 9 | `internal-deployment-platform` | An internal deployment platform for hundreds of teams | `self-service-platform`, `portal-for-developers`, `commit-to-cluster` | Ready |
+| 10 | `rate-limiting-service` | A rate-limiting service | `edge-proxy`, `traffic-under-control` | Ready |
+| 11 | `fleet-cert-secret-rotation` | Certificate and secret rotation across a fleet | `trust-between-services`, `fleet-rollout` | Ready |
+| 12 | `regulated-payment-dr` | Disaster recovery for a regulated payment system | `cluster-from-scratch`, `game-day`, `two-sites-one-service` | Ready |
+| 13 | `alerting-oncall-platform` | An alerting and on-call platform | `slo-and-alerts`, `triage-assistant`, `metrics-that-answer-questions` | Ready |
+| 14 | `safe-config-feature-flags` | Safe configuration and feature-flag delivery | `safe-canary`, `two-ways-to-reconcile`, `fleet-rollout` | Ready |
