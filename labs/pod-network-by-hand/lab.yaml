@@ -4,7 +4,7 @@ title: "Build a Linux CNI pod network plugin by hand"
 track: core
 level: advanced
 hours: "5-7"
-status: planned
+status: ready
 language: go
 needs:
   docker: false
