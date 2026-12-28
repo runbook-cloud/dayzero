@@ -1,0 +1,41 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: phoenix-staging
+  namespace: argocd
+spec:
+  project: phoenix
+  source:
+    repoURL: http://gitea.gitops-git.svc.cluster.local:3000/ledger/phoenix-gitops.git
+    targetRevision: main
+    path: overlays/staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: phoenix-staging
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: phoenix-prod
+  namespace: argocd
+spec:
+  project: phoenix
+  source:
+    repoURL: http://gitea.gitops-git.svc.cluster.local:3000/ledger/phoenix-gitops.git
+    targetRevision: main
+    path: overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: phoenix-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

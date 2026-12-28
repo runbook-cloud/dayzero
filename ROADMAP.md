@@ -68,7 +68,7 @@
 | 6 | `fleet-rollout` | Ready | PASS | Pending push | ~1.73 GiB | 1 `kind` host + 3 `vcluster-oss` (`ledger-staging`/`us-east`/`eu-west`) + `wren-rollout` |
 | 7 | `slo-and-alerts` | Ready | PASS | Pending push | ~717 MiB | `kind` + Prometheus `v3.17.0` + Alertmanager `v0.35.1` + `phoenix-checkout` |
 | 8 | `safe-canary` | Ready | PASS | Pending push | ~907 MiB | `kind` + Argo Rollouts `v1.11.0` (Canary + Blue-Green) + Prometheus `v3.17.0` |
-| 9 | `gitops-from-zero` | Planned | - | - | - | - |
+| 9 | `gitops-from-zero` | Ready | PASS | Pending push | ~1.39 GiB | `kind` + Gitea `v28.5.0-rootless` + Argo CD `v3.6.7` (Kustomize overlays) |
 | 10 | `share-the-gpus` | Planned | - | - | - | - |
 | 11 | `two-sites-one-service` | Planned | - | - | - | - |
 | 12 | `game-day` | Planned | - | - | - | - |

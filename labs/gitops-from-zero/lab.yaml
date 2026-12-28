@@ -4,7 +4,7 @@ title: "Build a multi-environment GitOps delivery workflow with Argo CD"
 track: extended
 level: foundational
 hours: "3-5"
-status: planned
+status: ready
 language: yaml
 needs:
   docker: true

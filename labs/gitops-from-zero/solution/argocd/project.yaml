@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: phoenix
+  namespace: argocd
+spec:
+  description: Ledger Phoenix product services
+  sourceRepos:
+    - "http://gitea.gitops-git.svc.cluster.local:3000/ledger/*"
+  destinations:
+    - namespace: phoenix-staging
+      server: https://kubernetes.default.svc
+    - namespace: phoenix-prod
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
