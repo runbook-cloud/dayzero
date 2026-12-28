@@ -10,7 +10,7 @@ Your task is to build `wren-health`, a Go CLI and metrics server for Ledger's pl
 - Your local lab environment runs one `kind` host cluster containing three open-source `vcluster` (`vcluster-oss`) virtual Kubernetes control planes (`ledger-us-east`, `ledger-eu-west`, `ledger-ap-south`) backed by embedded SQLite/Kine with virtual scheduling and CoreDNS disabled. You can scale the count with `VCLUSTERS=N make up LAB=fleet-health` (default `3`, up to `10`).
 - Each virtual cluster exposes its real Kubernetes HTTPS API server on a dynamically allocated `127.0.0.1` port and writes its credentials into `.state/fleet-health/kubeconfig` (`0600`). No `vcluster` CLI or background `port-forward` process is used, and `~/.kube/config` is never read or modified.
 - Acceptance tests additionally spin up local fake TLS API servers and TCP blackhole listeners on `127.0.0.1` to simulate slow responses and hung clusters deterministically.
-- **Measured memory:** TBD (measured during Phase 1 verification on linux/amd64 VM; confirm on Apple Silicon/Colima).
+- **Measured memory:** ~1.67 GiB total (~1.65 GiB for the `kind` host container running 3 `vcluster` control planes via `docker stats --no-stream` plus ~20 MiB RSS for `wren-health` via `/usr/bin/time -l` and `ps -o rss=`), measured on Apple Silicon macOS (`arm64`) with Colima (`linux/arm64`, Docker 29.2.1); `lab.yaml` budgets `ram_gb: 3` for headroom.
 
 ## Build
 
@@ -138,7 +138,7 @@ After all acceptance tests pass, inject these two failures against your own buil
 1. **Take down one region and verify fault isolation:**
    Scale `ledger-eu-west` to zero in the host `kind` cluster (`kubectl --kubeconfig .state/fleet-health/host.kubeconfig -n vc-ledger-eu-west scale deployment/ledger-eu-west --replicas=0`), then run `wren-health --kubeconfig .state/fleet-health/kubeconfig --metrics-out /tmp/wren.prom`. Confirm exit code `1`, `ledger-us-east` and `ledger-ap-south` stay healthy with normal latency, `ledger-eu-west` reports `unhealthy`, and `/tmp/wren.prom` records `wren_fleet_cluster_healthy{cluster="ledger-eu-west"} 0`. Restore it afterward with `--replicas=1`.
 2. **Observe timeout pressure in `--serve` mode:**
-   Add a context pointing to a local TCP listener that accepts connections and never writes a response (for example `nc -l 127.0.0.1 19443`) into a copy of `.state/fleet-health/kubeconfig`, then run `wren-health --kubeconfig <copy> --serve 127.0.0.1:9095 --interval 500ms --timeout 500ms`. Scrape `http://127.0.0.1:9095/metrics` every second for 10 seconds and watch `wren_fleet_checks_total{...,result="timeout"}` climb while `go_goroutines` stays flat.
+   Start a local TCP listener that accepts multiple connections and holds them open without replying (`python3 -c 'import socket; s=socket.create_server(("127.0.0.1",19443)); conns=[]; [conns.append(s.accept()[0]) for _ in iter(int,1)]'`). Add a context pointing to `https://127.0.0.1:19443` into a copy of `.state/fleet-health/kubeconfig`, then run `wren-health --kubeconfig <copy> --serve 127.0.0.1:9095 --interval 500ms --timeout 500ms`. Scrape `http://127.0.0.1:9095/metrics` every second for 10 seconds and watch `wren_fleet_checks_total{...,result="timeout"}` climb while `go_goroutines` stays flat.
 
 ## Explain It
 
