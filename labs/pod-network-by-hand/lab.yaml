@@ -1,0 +1,30 @@
+name: pod-network-by-hand
+number: 4
+title: "Build a Linux CNI pod network plugin by hand"
+track: core
+level: advanced
+hours: "5-7"
+status: planned
+language: go
+needs:
+  docker: false
+  kind: false
+  vcluster: false
+  lima: true
+  kwok: false
+  ram_gb: 2
+  tools:
+    - limactl
+test_timeout: 5m
+verify_clean_reprovision: false
+ci:
+  verify: false
+  vm_validate: true
+  skip_reason: "Requires a Linux kernel Lima VM for netns/veth/bridge CNI tests (no nested KVM on GitHub-hosted ubuntu-24.04); validated via macos-15 vm-validate.yml or locally with make verify LAB=pod-network-by-hand."
+exams:
+  - cca/architecture/role-in-kubernetes
+  - cca/architecture/ipam
+  - cca/architecture/datapath-models
+  - cca/ebpf/role-in-cilium
+  - cca/ebpf/ebpf-vs-iptables
+  - cnpe/architecture-infra/networking-storage-compute

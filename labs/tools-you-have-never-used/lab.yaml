@@ -1,0 +1,48 @@
+name: tools-you-have-never-used
+number: 30
+title: "Timed two-round CNPE capstone across Flagger, Linkerd, Gatekeeper, OPA, and Tekton (CNPE)"
+track: certification
+level: advanced
+hours: "4-6"
+status: planned
+language: yaml
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 6
+  tools:
+    - kind
+    - kubectl
+    - helm
+    - opa
+test_timeout: 10m
+verify_clean_reprovision: true
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - cgoa/patterns/progressive-delivery
+  - cnpa/observability-security/policy-engines
+  - cnpa/continuous-delivery/ci-pipelines-overview
+  - cnpe/architecture-infra/networking-storage-compute
+  - cnpe/architecture-infra/cost-rightsizing-scaling
+  - cnpe/architecture-infra/multi-tenancy-resources
+  - cnpe/gitops-cd/gitops-app-and-infra
+  - cnpe/gitops-cd/cicd-pipelines-k8s
+  - cnpe/gitops-cd/progressive-delivery
+  - cnpe/platform-apis/design-create-crds
+  - cnpe/platform-apis/self-service-workflows
+  - cnpe/platform-apis/kubernetes-operators
+  - cnpe/platform-apis/automation-frameworks
+  - cnpe/observability-ops/monitoring-alerting-logging-tracing
+  - cnpe/observability-ops/deployment-metrics-kpis
+  - cnpe/observability-ops/incident-diagnosis-remediation
+  - cnpe/security-policy/secure-service-communication
+  - cnpe/security-policy/rbac-and-security-controls
+  - cnpe/security-policy/audit-trails-sbom-compliance
+  - cnpe/security-policy/policy-engines-admission
+  - cnpe/security-policy/pipeline-security-scanning

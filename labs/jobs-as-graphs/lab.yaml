@@ -1,0 +1,36 @@
+name: jobs-as-graphs
+number: 21
+title: "Build event-driven DAG pipelines with Argo Workflows and Events (CAPA)"
+track: certification
+level: intermediate
+hours: "4-6"
+status: planned
+language: yaml
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 3
+  tools:
+    - kind
+    - kubectl
+    - helm
+test_timeout: 8m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - capa/workflows/fundamentals
+  - capa/workflows/artifacts
+  - capa/workflows/templates
+  - capa/workflows/workflow-spec
+  - capa/workflows/dag
+  - capa/workflows/data-processing-jobs
+  - capa/events/fundamentals
+  - capa/events/components-and-architecture
+  - cnpe/gitops-cd/cicd-pipelines-k8s
+  - cnpe/platform-apis/self-service-workflows

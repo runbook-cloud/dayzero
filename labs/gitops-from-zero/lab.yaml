@@ -1,0 +1,59 @@
+name: gitops-from-zero
+number: 9
+title: "Build a multi-environment GitOps delivery workflow with Argo CD"
+track: extended
+level: foundational
+hours: "3-5"
+status: planned
+language: yaml
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 3
+  tools:
+    - kind
+    - kubectl
+    - helm
+test_timeout: 8m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - capa/argocd/fundamentals
+  - capa/argocd/synchronize-applications
+  - capa/argocd/application
+  - capa/argocd/reconciliation-patterns
+  - cgoa/terminology/continuous
+  - cgoa/terminology/declarative-description
+  - cgoa/terminology/desired-state
+  - cgoa/terminology/state-drift
+  - cgoa/terminology/state-reconciliation
+  - cgoa/terminology/gitops-managed-system
+  - cgoa/terminology/state-store
+  - cgoa/terminology/feedback-loop
+  - cgoa/terminology/rollback
+  - cgoa/principles/declarative
+  - cgoa/principles/versioned-and-immutable
+  - cgoa/principles/pulled-automatically
+  - cgoa/principles/continuously-reconciled
+  - cgoa/related-practices/configuration-as-code
+  - cgoa/related-practices/ci-and-cd
+  - cgoa/patterns/deployment-and-release
+  - cgoa/patterns/architecture-patterns
+  - cgoa/tooling/state-store-systems
+  - cgoa/tooling/reconciliation-engines
+  - cnpa/core-fundamentals/declarative-resource-management
+  - cnpa/core-fundamentals/app-environments-and-infra
+  - cnpa/core-fundamentals/cd-and-gitops
+  - cnpa/continuous-delivery/ci-cd-relationship
+  - cnpa/continuous-delivery/gitops-basics-workflows
+  - cnpa/continuous-delivery/gitops-for-app-environments
+  - cnpa/measuring/dora-metrics
+  - kca/fundamentals/yaml-manifests
+  - cba/infrastructure/deploy-production
+  - cnpe/gitops-cd/gitops-app-and-infra

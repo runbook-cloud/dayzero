@@ -1,0 +1,67 @@
+name: rules-that-enforce-themselves
+number: 27
+title: "Write, test, and operate Kyverno admission, mutation, and image policies (KCA)"
+track: certification
+level: intermediate
+hours: "5-7"
+status: planned
+language: yaml
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 5
+  tools:
+    - kind
+    - kubectl
+    - helm
+    - kyverno
+    - cosign
+test_timeout: 10m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - cgoa/related-practices/devops-and-devsecops
+  - cnpa/observability-security/policy-engines
+  - cnpa/observability-security/k8s-security-essentials
+  - cnpa/observability-security/security-in-cicd
+  - kca/fundamentals/policies-and-rules
+  - kca/fundamentals/yaml-manifests
+  - kca/fundamentals/admission-controllers
+  - kca/fundamentals/oci-images
+  - kca/install-config-upgrades/helm-install-config
+  - kca/install-config-upgrades/crds
+  - kca/install-config-upgrades/controller-flags
+  - kca/install-config-upgrades/rbac-roles-permissions
+  - kca/install-config-upgrades/high-availability
+  - kca/install-config-upgrades/upgrading-kyverno
+  - kca/kyverno-cli/apply
+  - kca/kyverno-cli/test
+  - kca/kyverno-cli/jp
+  - kca/kyverno-cli/install-cli
+  - kca/applying-policies/apply-in-cluster
+  - kca/applying-policies/resource-selection
+  - kca/applying-policies/common-policy-settings
+  - kca/writing-policies/validation-rules
+  - kca/writing-policies/preconditions
+  - kca/writing-policies/background-scans
+  - kca/writing-policies/mutation-rules
+  - kca/writing-policies/generation-rules
+  - kca/writing-policies/verify-image-rules
+  - kca/writing-policies/variables-and-api-calls
+  - kca/writing-policies/json-patches
+  - kca/writing-policies/autogen-rules
+  - kca/writing-policies/cleanup-policies
+  - kca/writing-policies/cel
+  - kca/policy-management/policy-reports
+  - kca/policy-management/policy-exceptions
+  - kca/policy-management/kyverno-metrics
+  - cnpe/security-policy/rbac-and-security-controls
+  - cnpe/security-policy/audit-trails-sbom-compliance
+  - cnpe/security-policy/policy-engines-admission
+  - cnpe/security-policy/pipeline-security-scanning

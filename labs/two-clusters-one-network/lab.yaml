@@ -1,0 +1,35 @@
+name: two-clusters-one-network
+number: 26
+title: "Connect clusters with Cilium Cluster Mesh, BGP Control Plane, and Egress Gateway (CCA)"
+track: certification
+level: advanced
+hours: "5-7"
+status: planned
+language: yaml
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 6
+  tools:
+    - kind
+    - kubectl
+    - helm
+    - cilium
+test_timeout: 10m
+verify_clean_reprovision: true
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - cca/architecture/component-roles
+  - cca/architecture/datapath-models
+  - cca/install-config/cli-install-status-test
+  - cca/cluster-mesh/benefits
+  - cca/cluster-mesh/service-discovery-lb
+  - cca/bgp-external-networking/egress-connectivity
+  - cca/bgp-external-networking/external-network-options
+  - cnpe/architecture-infra/networking-storage-compute

@@ -1,0 +1,32 @@
+name: game-day
+number: 12
+title: "Inject faults with Chaos Mesh and run live incident remediation"
+track: extended
+level: advanced
+hours: "4-6"
+status: planned
+language: yaml
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 4
+  tools:
+    - kind
+    - kubectl
+    - helm
+test_timeout: 10m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - cnpa/continuous-delivery/incident-response
+  - cnpa/measuring/dora-metrics
+  - ica/traffic-management/resilience-features
+  - ica/traffic-management/fault-injection
+  - cnpe/architecture-infra/cost-rightsizing-scaling
+  - cnpe/observability-ops/incident-diagnosis-remediation

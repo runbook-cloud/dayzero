@@ -1,0 +1,34 @@
+name: write-a-controller
+number: 2
+title: "Write a Kubernetes controller with finalizers and leader election"
+track: core
+level: intermediate
+hours: "4-6"
+status: planned
+language: go
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 2
+  tools:
+    - kind
+    - kubectl
+test_timeout: 5m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - cnpa/apis-provisioning/k8s-reconciliation-loop
+  - cnpa/apis-provisioning/apis-for-self-service-crds
+  - cnpa/apis-provisioning/k8s-operator-pattern
+  - kca/fundamentals/admission-controllers
+  - kca/install-config-upgrades/crds
+  - kca/writing-policies/cel
+  - cnpe/platform-apis/design-create-crds
+  - cnpe/platform-apis/self-service-workflows
+  - cnpe/platform-apis/kubernetes-operators

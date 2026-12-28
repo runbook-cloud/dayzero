@@ -1,0 +1,29 @@
+name: cluster-from-scratch
+number: 3
+title: "Build a three-node HA Kubernetes control plane from scratch"
+track: core
+level: advanced
+hours: "6-8"
+status: planned
+language: mixed
+needs:
+  docker: false
+  kind: false
+  vcluster: false
+  lima: true
+  kwok: false
+  ram_gb: 7
+  tools:
+    - limactl
+    - kubectl
+test_timeout: 10m
+verify_clean_reprovision: true
+ci:
+  verify: false
+  vm_validate: false
+  skip_reason: "Requires three 2 GB Lima VMs (6 GB RAM total), exceeding GitHub-hosted ubuntu-24.04 (no KVM) and macos-15 (7 GB RAM) runner limits; run make verify LAB=cluster-from-scratch locally."
+exams:
+  - cnpa/core-fundamentals/app-environments-and-infra
+  - cnpa/observability-security/k8s-security-essentials
+  - cnpe/architecture-infra/networking-storage-compute
+  - cnpe/observability-ops/incident-diagnosis-remediation

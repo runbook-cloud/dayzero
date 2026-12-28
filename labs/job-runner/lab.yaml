@@ -1,0 +1,24 @@
+name: job-runner
+number: 15
+title: "Build a concurrent bounded job runner and profile it with pprof"
+track: extended
+level: intermediate
+hours: "4-6"
+status: planned
+language: go
+needs:
+  docker: false
+  kind: false
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 1
+  tools:
+    - go
+test_timeout: 5m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams: []

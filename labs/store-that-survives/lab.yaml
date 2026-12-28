@@ -1,0 +1,24 @@
+name: store-that-survives
+number: 17
+title: "Build a crash-safe key-value store with a WAL and snapshots"
+track: extended
+level: advanced
+hours: "5-8"
+status: planned
+language: go
+needs:
+  docker: false
+  kind: false
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 1
+  tools:
+    - go
+test_timeout: 5m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams: []

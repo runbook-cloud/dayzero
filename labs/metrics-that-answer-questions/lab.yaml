@@ -1,0 +1,55 @@
+name: metrics-that-answer-questions
+number: 19
+title: "Instrument services, write PromQL, and alert with Prometheus (PCA)"
+track: certification
+level: intermediate
+hours: "5-7"
+status: planned
+language: mixed
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 3
+  tools:
+    - kind
+    - kubectl
+    - helm
+test_timeout: 8m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - pca/promql/selecting-data
+  - pca/promql/rates-and-derivatives
+  - pca/promql/aggregating-over-time
+  - pca/promql/aggregating-over-dimensions
+  - pca/promql/binary-operators
+  - pca/promql/histograms
+  - pca/promql/timestamp-metrics
+  - pca/fundamentals/system-architecture
+  - pca/fundamentals/configuration-and-scraping
+  - pca/fundamentals/limitations
+  - pca/fundamentals/data-model-and-labels
+  - pca/fundamentals/exposition-format
+  - pca/observability/metrics
+  - pca/observability/push-vs-pull
+  - pca/observability/service-discovery
+  - pca/alerting-dashboarding/dashboarding-basics
+  - pca/alerting-dashboarding/configuring-alerting-rules
+  - pca/alerting-dashboarding/alertmanager
+  - pca/alerting-dashboarding/alerting-basics
+  - pca/instrumentation-exporters/client-libraries
+  - pca/instrumentation-exporters/instrumentation
+  - pca/instrumentation-exporters/exporters
+  - pca/instrumentation-exporters/structuring-and-naming
+  - cgoa/tooling/interoperability
+  - cnpa/observability-security/observability-fundamentals
+  - cca/network-observability/hubble-capabilities
+  - kca/policy-management/kyverno-metrics
+  - cnpe/observability-ops/monitoring-alerting-logging-tracing
+  - cnpe/observability-ops/deployment-metrics-kpis

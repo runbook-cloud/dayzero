@@ -1,0 +1,43 @@
+name: traffic-under-control
+number: 24
+title: "Master Istio traffic routing, resilience, and mesh debugging (ICA)"
+track: certification
+level: advanced
+hours: "5-7"
+status: planned
+language: yaml
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 4
+  tools:
+    - kind
+    - kubectl
+    - helm
+    - istioctl
+test_timeout: 10m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - ica/traffic-management/ingress-and-egress
+  - ica/traffic-management/mesh-routing
+  - ica/traffic-management/destination-rules
+  - ica/traffic-management/traffic-shifting
+  - ica/traffic-management/external-workloads-services
+  - ica/traffic-management/resilience-features
+  - ica/traffic-management/fault-injection
+  - ica/securing-workloads/edge-tls
+  - ica/troubleshooting/configuration
+  - ica/troubleshooting/control-plane
+  - ica/troubleshooting/data-plane
+  - cca/service-mesh/ingress-and-gateway-api
+  - cca/service-mesh/use-cases
+  - cca/service-mesh/gateway-api-benefits
+  - cnpe/gitops-cd/progressive-delivery
+  - cnpe/observability-ops/incident-diagnosis-remediation

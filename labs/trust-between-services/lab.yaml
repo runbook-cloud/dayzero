@@ -1,0 +1,45 @@
+name: trust-between-services
+number: 23
+title: "Install, upgrade, and secure workloads with Istio mTLS and JWT (ICA)"
+track: certification
+level: advanced
+hours: "5-7"
+status: planned
+language: yaml
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 5
+  tools:
+    - kind
+    - kubectl
+    - helm
+    - istioctl
+test_timeout: 10m
+verify_clean_reprovision: true
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - cnpa/observability-security/secure-service-communication
+  - ica/install-upgrade-config/install-istioctl-helm
+  - ica/install-upgrade-config/sidecar-and-ambient-mode
+  - ica/install-upgrade-config/customize-installation
+  - ica/install-upgrade-config/upgrade-canary-inplace
+  - ica/traffic-management/ingress-and-egress
+  - ica/traffic-management/destination-rules
+  - ica/securing-workloads/authorization
+  - ica/securing-workloads/authentication-mtls-jwt
+  - ica/securing-workloads/edge-tls
+  - ica/troubleshooting/configuration
+  - ica/troubleshooting/control-plane
+  - ica/troubleshooting/data-plane
+  - cca/service-mesh/use-cases
+  - cca/service-mesh/traffic-encryption
+  - cca/service-mesh/sidecar-vs-sidecarless
+  - cnpe/security-policy/secure-service-communication
+  - cnpe/security-policy/rbac-and-security-controls

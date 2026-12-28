@@ -1,0 +1,31 @@
+name: thousand-nodes
+number: 5
+title: "Scale and tune a 1,000-node Kubernetes control plane with KWOK"
+track: core
+level: advanced
+hours: "4-6"
+status: planned
+language: mixed
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: true
+  ram_gb: 4
+  tools:
+    - kind
+    - kubectl
+    - helm
+test_timeout: 10m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - pca/alerting-dashboarding/dashboarding-basics
+  - cnpa/apis-provisioning/k8s-reconciliation-loop
+  - cca/ebpf/ebpf-vs-iptables
+  - cnpe/architecture-infra/networking-storage-compute
+  - cnpe/observability-ops/deployment-metrics-kpis

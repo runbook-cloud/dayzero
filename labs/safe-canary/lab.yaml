@@ -1,0 +1,36 @@
+name: safe-canary
+number: 8
+title: "Run automated Canary and Blue-Green rollouts with Argo Rollouts"
+track: core
+level: intermediate
+hours: "3-5"
+status: planned
+language: yaml
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 2
+  tools:
+    - kind
+    - kubectl
+    - helm
+test_timeout: 8m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - pca/promql/rates-and-derivatives
+  - capa/rollouts/fundamentals
+  - capa/rollouts/progressive-strategies
+  - capa/rollouts/analysis-template-and-run
+  - cgoa/terminology/feedback-loop
+  - cgoa/terminology/rollback
+  - cgoa/patterns/progressive-delivery
+  - cnpa/core-fundamentals/cd-and-gitops
+  - ica/traffic-management/traffic-shifting
+  - cnpe/gitops-cd/progressive-delivery

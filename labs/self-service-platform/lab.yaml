@@ -1,0 +1,77 @@
+name: self-service-platform
+number: 29
+title: "Build a multi-tenant self-service platform with Crossplane, OpenCost, and DORA metrics (CNPA/CNPE)"
+track: certification
+level: advanced
+hours: "8-10"
+status: planned
+language: mixed
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 6
+  tools:
+    - kind
+    - kubectl
+    - helm
+    - trivy
+    - cosign
+test_timeout: 10m
+verify_clean_reprovision: true
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - cgoa/related-practices/infrastructure-as-code
+  - cnpa/core-fundamentals/declarative-resource-management
+  - cnpa/core-fundamentals/devops-practices
+  - cnpa/core-fundamentals/app-environments-and-infra
+  - cnpa/core-fundamentals/platform-architecture-capabilities
+  - cnpa/core-fundamentals/goals-objectives-approaches
+  - cnpa/observability-security/k8s-security-essentials
+  - cnpa/observability-security/security-in-cicd
+  - cnpa/continuous-delivery/incident-response
+  - cnpa/continuous-delivery/gitops-for-app-environments
+  - cnpa/apis-provisioning/k8s-reconciliation-loop
+  - cnpa/apis-provisioning/apis-for-self-service-crds
+  - cnpa/apis-provisioning/infra-provisioning-with-k8s
+  - cnpa/apis-provisioning/k8s-operator-pattern
+  - cnpa/idps-devex/simplified-access
+  - cnpa/idps-devex/developer-portals
+  - cnpa/idps-devex/ai-ml-in-platform-automation
+  - cnpa/measuring/platform-efficiency-productivity
+  - cnpa/measuring/dora-metrics
+  - ica/securing-workloads/authorization
+  - cca/network-policy/k8s-vs-cilium-netpol
+  - kca/fundamentals/policies-and-rules
+  - kca/fundamentals/admission-controllers
+  - kca/fundamentals/oci-images
+  - kca/install-config-upgrades/rbac-roles-permissions
+  - kca/applying-policies/apply-in-cluster
+  - kca/writing-policies/validation-rules
+  - kca/writing-policies/background-scans
+  - kca/writing-policies/generation-rules
+  - kca/writing-policies/verify-image-rules
+  - kca/policy-management/policy-reports
+  - kca/policy-management/policy-exceptions
+  - cba/infrastructure/backstage-framework
+  - cba/infrastructure/deploy-production
+  - cba/catalog/how-and-why
+  - cnpe/architecture-infra/networking-storage-compute
+  - cnpe/architecture-infra/cost-rightsizing-scaling
+  - cnpe/architecture-infra/multi-tenancy-resources
+  - cnpe/gitops-cd/gitops-app-and-infra
+  - cnpe/platform-apis/design-create-crds
+  - cnpe/platform-apis/self-service-workflows
+  - cnpe/platform-apis/kubernetes-operators
+  - cnpe/platform-apis/automation-frameworks
+  - cnpe/observability-ops/deployment-metrics-kpis
+  - cnpe/observability-ops/incident-diagnosis-remediation
+  - cnpe/security-policy/rbac-and-security-controls
+  - cnpe/security-policy/audit-trails-sbom-compliance
+  - cnpe/security-policy/policy-engines-admission
+  - cnpe/security-policy/pipeline-security-scanning

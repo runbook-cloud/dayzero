@@ -1,0 +1,59 @@
+name: slo-and-alerts
+number: 7
+title: "Instrument SLOs, burn-rate alerts, logs, traces, and events"
+track: core
+level: intermediate
+hours: "4-6"
+status: planned
+language: mixed
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 3
+  tools:
+    - kind
+    - kubectl
+    - helm
+test_timeout: 8m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - pca/promql/selecting-data
+  - pca/promql/rates-and-derivatives
+  - pca/promql/aggregating-over-time
+  - pca/promql/aggregating-over-dimensions
+  - pca/promql/histograms
+  - pca/fundamentals/system-architecture
+  - pca/fundamentals/configuration-and-scraping
+  - pca/fundamentals/data-model-and-labels
+  - pca/fundamentals/exposition-format
+  - pca/observability/metrics
+  - pca/observability/logs-and-events
+  - pca/observability/tracing-and-spans
+  - pca/observability/push-vs-pull
+  - pca/observability/slos-slas-slis
+  - pca/alerting-dashboarding/dashboarding-basics
+  - pca/alerting-dashboarding/configuring-alerting-rules
+  - pca/alerting-dashboarding/alertmanager
+  - pca/alerting-dashboarding/alerting-basics
+  - pca/instrumentation-exporters/client-libraries
+  - pca/instrumentation-exporters/instrumentation
+  - pca/instrumentation-exporters/structuring-and-naming
+  - otca/fundamentals/telemetry-data
+  - otca/fundamentals/semantic-conventions
+  - otca/fundamentals/instrumentation
+  - otca/fundamentals/analysis-and-outcomes
+  - otca/api-sdk/signals
+  - otca/api-sdk/context-propagation
+  - cnpa/observability-security/observability-fundamentals
+  - cnpa/continuous-delivery/incident-response
+  - cca/network-observability/hubble-capabilities
+  - kca/policy-management/kyverno-metrics
+  - cnpe/observability-ops/monitoring-alerting-logging-tracing
+  - cnpe/observability-ops/deployment-metrics-kpis

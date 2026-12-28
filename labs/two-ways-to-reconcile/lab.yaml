@@ -1,0 +1,59 @@
+name: two-ways-to-reconcile
+number: 22
+title: "Compare Argo CD and Flux GitOps reconciliation end-to-end (CGOA/CAPA)"
+track: certification
+level: intermediate
+hours: "5-7"
+status: planned
+language: yaml
+needs:
+  docker: true
+  kind: true
+  vcluster: true
+  lima: false
+  kwok: false
+  ram_gb: 5
+  tools:
+    - kind
+    - kubectl
+    - helm
+test_timeout: 10m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - capa/argocd/fundamentals
+  - capa/argocd/synchronize-applications
+  - capa/argocd/application
+  - capa/argocd/helm-and-kustomize
+  - capa/argocd/reconciliation-patterns
+  - cgoa/terminology/continuous
+  - cgoa/terminology/declarative-description
+  - cgoa/terminology/desired-state
+  - cgoa/terminology/state-drift
+  - cgoa/terminology/state-reconciliation
+  - cgoa/terminology/gitops-managed-system
+  - cgoa/terminology/state-store
+  - cgoa/terminology/feedback-loop
+  - cgoa/terminology/rollback
+  - cgoa/principles/declarative
+  - cgoa/principles/versioned-and-immutable
+  - cgoa/principles/pulled-automatically
+  - cgoa/principles/continuously-reconciled
+  - cgoa/related-practices/configuration-as-code
+  - cgoa/related-practices/ci-and-cd
+  - cgoa/patterns/deployment-and-release
+  - cgoa/patterns/pull-vs-event-driven
+  - cgoa/patterns/architecture-patterns
+  - cgoa/tooling/manifest-format-and-packaging
+  - cgoa/tooling/state-store-systems
+  - cgoa/tooling/reconciliation-engines
+  - cgoa/tooling/interoperability
+  - cnpa/core-fundamentals/cd-and-gitops
+  - cnpa/continuous-delivery/ci-cd-relationship
+  - cnpa/continuous-delivery/gitops-basics-workflows
+  - cnpa/continuous-delivery/gitops-for-app-environments
+  - kca/fundamentals/yaml-manifests
+  - cnpe/gitops-cd/gitops-app-and-infra

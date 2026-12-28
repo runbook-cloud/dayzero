@@ -1,0 +1,56 @@
+name: network-with-identity
+number: 25
+title: "Enforce Cilium eBPF networking, identity policies, Hubble, and WireGuard (CCA)"
+track: certification
+level: advanced
+hours: "5-7"
+status: planned
+language: yaml
+needs:
+  docker: true
+  kind: true
+  vcluster: false
+  lima: false
+  kwok: false
+  ram_gb: 4
+  tools:
+    - kind
+    - kubectl
+    - helm
+    - cilium
+    - hubble
+test_timeout: 10m
+verify_clean_reprovision: false
+ci:
+  verify: true
+  vm_validate: false
+  skip_reason: ""
+exams:
+  - cnpa/observability-security/secure-service-communication
+  - cnpa/observability-security/k8s-security-essentials
+  - ica/install-upgrade-config/sidecar-and-ambient-mode
+  - cca/architecture/role-in-kubernetes
+  - cca/architecture/cilium-architecture
+  - cca/architecture/ipam
+  - cca/architecture/component-roles
+  - cca/architecture/datapath-models
+  - cca/network-policy/interpret-cnp-intent
+  - cca/network-policy/identity-security-model
+  - cca/network-policy/enforcement-modes
+  - cca/network-policy/rule-structure
+  - cca/network-policy/k8s-vs-cilium-netpol
+  - cca/service-mesh/ingress-and-gateway-api
+  - cca/service-mesh/use-cases
+  - cca/service-mesh/gateway-api-benefits
+  - cca/service-mesh/traffic-encryption
+  - cca/service-mesh/sidecar-vs-sidecarless
+  - cca/network-observability/hubble-capabilities
+  - cca/network-observability/l7-protocol-visibility
+  - cca/network-observability/hubble-cli-and-ui
+  - cca/install-config/cli-query-modify-config
+  - cca/install-config/cli-install-status-test
+  - cca/ebpf/role-in-cilium
+  - cca/ebpf/key-benefits
+  - cca/ebpf/ebpf-vs-iptables
+  - cnpe/architecture-infra/networking-storage-compute
+  - cnpe/security-policy/secure-service-communication
