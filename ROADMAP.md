@@ -72,7 +72,7 @@
 | 10 | `share-the-gpus` | Ready | PASS | Pending push | ~864 MiB | `kind` + KWOK `v0.8.0` (4 x 2 H100 GPUs) + Kueue `v0.21.2` (`v1beta2`) |
 | 11 | `two-sites-one-service` | Ready | PASS | Pending push | ~572 MiB used (2 GiB VM alloc) | 1 x 2 GiB Lima VM, 4-netns native FRR eBGP + ECMP anycast (`203.0.113.10/32`) |
 | 12 | `game-day` | Ready | PASS | Pending push | ~1.04 GiB | `kind` + Chaos Mesh `v2.8.10` + `phoenix` incident remediation & postmortem |
-| 13 | `triage-assistant` | Planned | - | - | - | - |
+| 13 | `triage-assistant` | Ready | PASS | Pending push | ~9.1 MiB CLI (~195 MiB race test) | Pure Go CLI `wren-triage` (policy allowlist, prompt-injection defense, hash-chained audit) |
 | 14 | `commit-to-cluster` | Planned | - | - | - | - |
 | 15 | `job-runner` | Planned | - | - | - | - |
 | 16 | `edge-proxy` | Planned | - | - | - | - |

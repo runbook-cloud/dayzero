@@ -4,7 +4,7 @@ title: "Build a guarded AI incident triage CLI with approval gates"
 track: extended
 level: intermediate
 hours: "4-6"
-status: planned
+status: ready
 language: go
 needs:
   docker: false
