@@ -16,11 +16,11 @@ Generated from `docs/exams/*.yaml` and `labs/*/lab.yaml`. Run `make certs` to re
 | CGOA | Certified GitOps Associate | Multiple-choice | 5 | 25 | 100% | 20 | `CGOA_Curriculum.pdf` | `5d62731b9187` | 2026-12-09 | 2026-12-28 |
 | CNPA | Certified Cloud Native Platform Engineering Associate | Multiple-choice | 6 | 27 | 100% | 15 | `CNPA_Curriculum.pdf` | `b13a899c487e` | 2025-04-01 | 2026-12-28 |
 | ICA | Istio Certified Associate | Performance-based (2h, 15-20 CLI tasks, Istio v1.31) | 4 | 17 | 100% | 1 | `ICA_Curriculum.pdf` | `cc52bb53eb58` | 2025-08-12 | 2026-12-28 |
-| CCA | Cilium Certified Associate | Multiple-choice | 8 | 27 | 100% | 6 | `CCA_Curriculum.pdf` | `5d62731b9187` | 2026-12-09 | 2026-12-28 |
+| CCA | Cilium Certified Associate | Multiple-choice | 8 | 27 | 100% | 7 | `CCA_Curriculum.pdf` | `5d62731b9187` | 2026-12-09 | 2026-12-28 |
 | KCA | Kyverno Certified Associate | Multiple-choice | 6 | 31 | 100% | 5 | `KCA_Curriculum.pdf` | `fff366a09804` | 2024-11-28 | 2026-12-28 |
 | CBA | Certified Backstage Associate | Multiple-choice | 4 | 19 | 100% | 1 | `CBA_Curriculum.pdf` | `6f07c97e4556` | 2024-10-22 | 2026-12-28 |
 | CNPE | Certified Cloud Native Platform Engineer | Performance-based (2h, 15-20 CLI tasks, 64% pass, K8s v1.37) | 5 | 18 | 100% | 11 | `CNPE_Curriculum.pdf` | `7a3070b023b9` | 2025-12-03 | 2026-12-28 |
-| **Total** | **10 Exams** | - | **51** | **226** | **100% each** | **93** | - | - | - | - |
+| **Total** | **10 Exams** | - | **51** | **226** | **100% each** | **94** | - | - | - | - |
 
 ## PCA - Prometheus Certified Associate
 
@@ -248,7 +248,7 @@ Generated from `docs/exams/*.yaml` and `labs/*/lab.yaml`. Run `make certs` to re
 | eBPF | 10% | eBPF Key Benefits | `cca/ebpf/key-benefits` | 25 `network-with-identity` (planned) | Brief + Lab 25 M3 + `NOTES.md`: Explain kernel-level programmability without kernel modules, eBPF verifier safety, JIT speed, and dynamic attach/detach in `NOTES.md`. |
 | eBPF | 10% | eBPF-based Platforms versus IPtables-based Platforms | `cca/ebpf/ebpf-vs-iptables` | 4 `pod-network-by-hand` (ready), 5 `thousand-nodes` (ready), 25 `network-with-identity` (planned) | Lab 25 M3 + `NOTES.md`: Confirm kube-proxy iptables chains are absent with `kubeProxyReplacement=true`, inspect O(1) eBPF service hash maps vs O(n) sequential iptables traversal, and relate to scale findings from Lab 5 (`thousand-nodes`). |
 | BGP and External Networking | 6% | Egress Connectivity Requirements | `cca/bgp-external-networking/egress-connectivity` | 26 `two-clusters-one-network` (planned) | Lab 26 M4: Enable Cilium Egress Gateway and configure `CiliumEgressGatewayPolicy` so selected pods exit via a dedicated gateway node with a deterministic SNAT source IP, verified at an external test container. |
-| BGP and External Networking | 6% | Understand Options to Connect Cilium-managed Clusters with External Networks | `cca/bgp-external-networking/external-network-options` | 11 `two-sites-one-service` (planned), 26 `two-clusters-one-network` (planned) | Lab 26 M3 + `NOTES.md`: Enable Cilium BGP Control Plane (`CiliumBGPClusterConfig`, `CiliumBGPPeerConfig`, `CiliumBGPAdvertisement`, `CiliumLoadBalancerIPPool`) peering with an FRR container (`quay.io/frrouting/frr:10.7.1`) on the shared Docker network; compare BGP Control Plane, L2 Announcements, and NodePort in `NOTES.md`. |
+| BGP and External Networking | 6% | Understand Options to Connect Cilium-managed Clusters with External Networks | `cca/bgp-external-networking/external-network-options` | 11 `two-sites-one-service` (ready), 26 `two-clusters-one-network` (planned) | Lab 26 M3 + `NOTES.md`: Enable Cilium BGP Control Plane (`CiliumBGPClusterConfig`, `CiliumBGPPeerConfig`, `CiliumBGPAdvertisement`, `CiliumLoadBalancerIPPool`) peering with an FRR container (`quay.io/frrouting/frr:10.7.1`) on the shared Docker network; compare BGP Control Plane, L2 Announcements, and NodePort in `NOTES.md`. |
 
 ## KCA - Kyverno Certified Associate
 

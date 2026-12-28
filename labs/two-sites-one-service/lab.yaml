@@ -4,7 +4,7 @@ title: "Route an anycast service across two sites with BGP and FRR"
 track: extended
 level: advanced
 hours: "5-7"
-status: planned
+status: ready
 language: mixed
 needs:
   docker: false
@@ -20,6 +20,6 @@ verify_clean_reprovision: false
 ci:
   verify: false
   vm_validate: true
-  skip_reason: "Requires a Lima VM running containerlab and FRR BGP peers (no nested KVM on GitHub-hosted ubuntu-24.04); validated via macos-15 vm-validate.yml or locally with make verify LAB=two-sites-one-service."
+  skip_reason: "Requires a Lima VM running native FRR BGP peers across Linux network namespaces (no nested KVM on GitHub-hosted ubuntu-24.04); validated via macos-15 vm-validate.yml or locally with make verify LAB=two-sites-one-service."
 exams:
   - cca/bgp-external-networking/external-network-options
