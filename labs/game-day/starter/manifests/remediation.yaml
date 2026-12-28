@@ -1,0 +1,6 @@
+# TODO: Author the Kubernetes manifests to remediate the broken phoenix stack:
+# 1. Fix Service/phoenix-ledger selector (app: phoenix-ledger)
+# 2. Fix ConfigMap/phoenix-payments-config LEDGER_URL (http://phoenix-ledger:8080/ledger)
+# 3. Harden Deployment/phoenix-ledger (replicas: 2, readinessProbe + livenessProbe on /healthz:8080)
+# 4. Harden Deployment/phoenix-payments (replicas: 3, readinessProbe + livenessProbe on /healthz:8080)
+# 5. Add PodDisruptionBudget/phoenix-payments-pdb (minAvailable: 2) and phoenix-ledger-pdb (minAvailable: 1)

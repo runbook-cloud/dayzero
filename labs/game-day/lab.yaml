@@ -4,7 +4,7 @@ title: "Inject faults with Chaos Mesh and run live incident remediation"
 track: extended
 level: advanced
 hours: "4-6"
-status: planned
+status: ready
 language: yaml
 needs:
   docker: true
