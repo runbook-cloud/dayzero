@@ -1,0 +1,50 @@
+groups:
+  - name: phoenix_checkout_slo_recording
+    interval: 2s
+    rules:
+      - record: phoenix:http_requests:rate5m
+        expr: sum by (service) (rate(phoenix_http_requests_total[5m]))
+      - record: phoenix:http_errors:ratio_rate5m
+        expr: |
+          sum by (service) (rate(phoenix_http_requests_total{code=~"5.."}[5m]))
+          /
+          (sum by (service) (rate(phoenix_http_requests_total[5m])) > 0)
+      - record: phoenix:http_errors:ratio_rate1m
+        expr: |
+          sum by (service) (rate(phoenix_http_requests_total{code=~"5.."}[1m]))
+          /
+          (sum by (service) (rate(phoenix_http_requests_total[1m])) > 0)
+      - record: phoenix:http_request_duration_seconds:p95_5m
+        expr: |
+          histogram_quantile(0.95, sum by (le, service) (rate(phoenix_http_request_duration_seconds_bucket[5m])))
+
+  - name: phoenix_checkout_slo_alerts
+    interval: 2s
+    rules:
+      - alert: PhoenixCheckoutFastBurn
+        expr: |
+          phoenix:http_errors:ratio_rate1m > (14.4 * 0.001)
+          and
+          phoenix:http_errors:ratio_rate5m > (14.4 * 0.001)
+        for: 4s
+        labels:
+          severity: page
+          slo: availability
+        annotations:
+          summary: "phoenix-checkout fast error budget burn (>14.4x on 99.9% SLO)"
+      - alert: PhoenixCheckoutSlowBurn
+        expr: phoenix:http_errors:ratio_rate5m > (6 * 0.001)
+        for: 4s
+        labels:
+          severity: ticket
+          slo: availability
+        annotations:
+          summary: "phoenix-checkout elevated error budget burn (>6x on 99.9% SLO)"
+      - alert: PhoenixCheckoutHighLatency
+        expr: phoenix:http_request_duration_seconds:p95_5m > 0.25
+        for: 4s
+        labels:
+          severity: warning
+          slo: latency
+        annotations:
+          summary: "phoenix-checkout p95 latency exceeded 250ms SLO"

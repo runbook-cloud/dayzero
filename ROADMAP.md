@@ -66,7 +66,7 @@
 | 4 | `pod-network-by-hand` | Ready | PASS | Pending push | ~366 MiB used (2 GiB VM alloc) | 1 x 2 GiB Lima VM, stdlib Go CNI v1.0.0 (`wren-cni`) |
 | 5 | `thousand-nodes` | Ready | PASS | Pending push | ~1.15 GiB peak | Single-node `kind` + KWOK `v0.8.0` (1,000 nodes + 200-400 pods + APF) |
 | 6 | `fleet-rollout` | Ready | PASS | Pending push | ~1.73 GiB | 1 `kind` host + 3 `vcluster-oss` (`ledger-staging`/`us-east`/`eu-west`) + `wren-rollout` |
-| 7 | `slo-and-alerts` | Planned | - | - | - | - |
+| 7 | `slo-and-alerts` | Ready | PASS | Pending push | ~717 MiB | `kind` + Prometheus `v3.17.0` + Alertmanager `v0.35.1` + `phoenix-checkout` |
 | 8 | `safe-canary` | Planned | - | - | - | - |
 | 9 | `gitops-from-zero` | Planned | - | - | - | - |
 | 10 | `share-the-gpus` | Planned | - | - | - | - |

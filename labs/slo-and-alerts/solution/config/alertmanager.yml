@@ -1,0 +1,27 @@
+route:
+  receiver: wren-ticket
+  group_by: ["alertname", "service", "slo"]
+  group_wait: 2s
+  group_interval: 5s
+  repeat_interval: 1m
+  routes:
+    - matchers:
+        - severity="page"
+      receiver: wren-pager
+
+inhibit_rules:
+  - source_matchers:
+      - severity="page"
+    target_matchers:
+      - severity="ticket"
+    equal: ["service", "slo"]
+
+receivers:
+  - name: wren-pager
+    webhook_configs:
+      - url: "http://wren-alert-sink.observability.svc.cluster.local:9099/alerts?receiver=pager"
+        send_resolved: true
+  - name: wren-ticket
+    webhook_configs:
+      - url: "http://wren-alert-sink.observability.svc.cluster.local:9099/alerts?receiver=ticket"
+        send_resolved: true
