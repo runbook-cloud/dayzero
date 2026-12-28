@@ -4,7 +4,7 @@ title: "Roll out workloads safely across a multi-cluster fleet in waves"
 track: core
 level: advanced
 hours: "5-7"
-status: planned
+status: ready
 language: go
 needs:
   docker: true
