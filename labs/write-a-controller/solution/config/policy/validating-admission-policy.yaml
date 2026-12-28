@@ -1,0 +1,31 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: wren-serviceconfig-guardrails
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups:
+          - platform.ledger.example
+        apiVersions:
+          - v1alpha1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - serviceconfigs
+  validations:
+    - expression: "!(object.metadata.namespace in ['kube-system', 'kube-public'])"
+      message: "ServiceConfig resources are not allowed in kube-system or kube-public"
+    - expression: "!(object.spec.environment == 'prod' && has(object.spec.logLevel) && object.spec.logLevel == 'debug')"
+      message: "debug logLevel is not allowed for prod ServiceConfig resources"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: wren-serviceconfig-guardrails-binding
+spec:
+  policyName: wren-serviceconfig-guardrails
+  validationActions:
+    - Deny
