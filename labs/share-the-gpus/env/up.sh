@@ -131,8 +131,16 @@ KUBECONFIG="${DAYZERO_KUBECONFIG}" helm upgrade --install kueue "${KUEUE_CHART}"
   --create-namespace \
   --set controllerManager.manager.image.repository=registry.k8s.io/kueue/kueue \
   --set "controllerManager.manager.image.tag=${KUEUE_TAG}" \
-  --wait --timeout 180s >/dev/null
+  --set "controllerManager.nodeSelector.kubernetes\\.io/hostname=${DAYZERO_CLUSTER_PREFIX}-control-plane" \
+  --set controllerManager.manager.resources.requests.cpu=100m \
+  --set controllerManager.manager.resources.requests.memory=128Mi >/dev/null
 
-kubectl --kubeconfig "${DAYZERO_KUBECONFIG}" -n kueue-system rollout status deployment/kueue-controller-manager --timeout=120s >/dev/null
+if ! kubectl --kubeconfig "${DAYZERO_KUBECONFIG}" -n kueue-system rollout status deployment/kueue-controller-manager --timeout=240s >/dev/null; then
+  echo "error: kueue-controller-manager failed to become ready" >&2
+  kubectl --kubeconfig "${DAYZERO_KUBECONFIG}" -n kueue-system get pods -o wide >&2 || true
+  kubectl --kubeconfig "${DAYZERO_KUBECONFIG}" -n kueue-system describe pod -l control-plane=controller-manager >&2 || true
+  kubectl --kubeconfig "${DAYZERO_KUBECONFIG}" -n kueue-system logs -l control-plane=controller-manager --tail=40 >&2 || true
+  exit 1
+fi
 
 echo "Cluster ${DAYZERO_CLUSTER_PREFIX} ready with 4 simulated GPU nodes (8 GPUs) and Kueue v${KUEUE_VERSION}"
