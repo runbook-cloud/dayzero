@@ -4,7 +4,7 @@ title: "Fair-share multi-tenant GPU queues and preemption with Kueue"
 track: extended
 level: intermediate
 hours: "3-5"
-status: planned
+status: ready
 language: yaml
 needs:
   docker: true
