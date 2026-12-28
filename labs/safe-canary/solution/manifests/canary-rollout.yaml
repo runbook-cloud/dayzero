@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: phoenix-canary-stable
+  namespace: rollouts
+spec:
+  selector:
+    app: phoenix-canary
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: phoenix-canary-canary
+  namespace: rollouts
+spec:
+  selector:
+    app: phoenix-canary
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: phoenix-canary
+  namespace: rollouts
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: phoenix-canary
+  template:
+    metadata:
+      labels:
+        app: phoenix-canary
+    spec:
+      containers:
+        - name: app
+          image: docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+          command: ["python3", "/app/server.py"]
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_NAME
+              value: phoenix-canary
+            - name: APP_VERSION
+              value: v1
+            - name: ERROR_RATE
+              value: "0.0"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 1
+            periodSeconds: 2
+          volumeMounts:
+            - name: code
+              mountPath: /app
+      volumes:
+        - name: code
+          configMap:
+            name: phoenix-app-code
+  strategy:
+    canary:
+      stableService: phoenix-canary-stable
+      canaryService: phoenix-canary-canary
+      steps:
+        - setWeight: 50
+        - analysis:
+            templates:
+              - templateName: phoenix-success-rate
+            args:
+              - name: job
+                value: phoenix-canary-canary
+        - setWeight: 100

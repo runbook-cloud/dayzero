@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: phoenix-success-rate
+  namespace: rollouts
+spec:
+  args:
+    - name: job
+  metrics:
+    - name: success-rate
+      initialDelay: 10s
+      interval: 4s
+      count: 2
+      failureLimit: 1
+      successCondition: len(result) > 0 && result[0] >= 0.95
+      provider:
+        prometheus:
+          address: http://prometheus.rollouts.svc.cluster.local:9090
+          query: |
+            sum(rate(phoenix_rollout_requests_total{job="{{args.job}}",code="200"}[10s]))
+            /
+            sum(rate(phoenix_rollout_requests_total{job="{{args.job}}"}[10s]))

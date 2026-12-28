@@ -67,7 +67,7 @@
 | 5 | `thousand-nodes` | Ready | PASS | Pending push | ~1.15 GiB peak | Single-node `kind` + KWOK `v0.8.0` (1,000 nodes + 200-400 pods + APF) |
 | 6 | `fleet-rollout` | Ready | PASS | Pending push | ~1.73 GiB | 1 `kind` host + 3 `vcluster-oss` (`ledger-staging`/`us-east`/`eu-west`) + `wren-rollout` |
 | 7 | `slo-and-alerts` | Ready | PASS | Pending push | ~717 MiB | `kind` + Prometheus `v3.17.0` + Alertmanager `v0.35.1` + `phoenix-checkout` |
-| 8 | `safe-canary` | Planned | - | - | - | - |
+| 8 | `safe-canary` | Ready | PASS | Pending push | ~907 MiB | `kind` + Argo Rollouts `v1.11.0` (Canary + Blue-Green) + Prometheus `v3.17.0` |
 | 9 | `gitops-from-zero` | Planned | - | - | - | - |
 | 10 | `share-the-gpus` | Planned | - | - | - | - |
 | 11 | `two-sites-one-service` | Planned | - | - | - | - |
