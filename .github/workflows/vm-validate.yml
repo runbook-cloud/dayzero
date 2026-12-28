@@ -1,0 +1,112 @@
+name: VM Validate
+
+on:
+  schedule:
+    - cron: "0 5 * * 0"
+  workflow_dispatch:
+    inputs:
+      lab:
+        description: "Optional single ready Lima VM lab to verify"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  GOTOOLCHAIN: local
+
+jobs:
+  vm-validate:
+    name: Validate Lima VM labs on macOS
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+
+      - name: Discover eligible Lima VM labs
+        id: discover
+        shell: bash
+        env:
+          INPUT_LAB: ${{ inputs.lab }}
+        run: |
+          set -euo pipefail
+          query_field() {
+            (cd tools && go run ./list -query "$1" -field "$2")
+          }
+
+          labs=()
+          if [ -n "${INPUT_LAB}" ]; then
+            if [ ! -f "labs/${INPUT_LAB}/lab.yaml" ]; then
+              echo "ERROR: Unknown lab '${INPUT_LAB}'."
+              exit 1
+            fi
+            if [ "$(query_field "${INPUT_LAB}" status)" != "ready" ] || [ "$(query_field "${INPUT_LAB}" ci.vm_validate)" != "true" ]; then
+              echo "ERROR: Lab '${INPUT_LAB}' is not a ready vm_validate lab."
+              exit 1
+            fi
+            labs+=("${INPUT_LAB}")
+          else
+            for yaml in labs/*/lab.yaml; do
+              [ -f "${yaml}" ] || continue
+              lab="$(basename "$(dirname "${yaml}")")"
+              if [ "$(query_field "${lab}" status)" = "ready" ] && [ "$(query_field "${lab}" ci.vm_validate)" = "true" ]; then
+                labs+=("${lab}")
+              fi
+            done
+          fi
+
+          if [ "${#labs[@]}" -eq 0 ]; then
+            echo "No ready labs with ci.vm_validate=true yet. Skipping."
+            echo "labs=" >> "${GITHUB_OUTPUT}"
+            echo "has_labs=false" >> "${GITHUB_OUTPUT}"
+          else
+            printf 'labs=%s\n' "${labs[*]}" >> "${GITHUB_OUTPUT}"
+            echo "has_labs=true" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Install Lima
+        if: steps.discover.outputs.has_labs == 'true'
+        shell: bash
+        run: brew install lima
+
+      - name: Verify eligible Lima VM labs
+        if: steps.discover.outputs.has_labs == 'true'
+        shell: bash
+        env:
+          LABS: ${{ steps.discover.outputs.labs }}
+        run: |
+          set -euo pipefail
+          for lab in ${LABS}; do
+            echo "=== Verifying VM lab: ${lab} ==="
+            make verify LAB="${lab}"
+          done
+
+      - name: Nothing left behind
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          if command -v limactl >/dev/null 2>&1; then
+            leftovers="$(limactl list -q 2>/dev/null | grep -E '^dayzero-' || true)"
+            if [ -n "${leftovers}" ]; then
+              echo "ERROR: Leftover Lima VMs found:"
+              echo "${leftovers}"
+              status=1
+            fi
+          fi
+          if [ -e "${HOME}/.kube/config" ]; then
+            echo "ERROR: ~/.kube/config was created during VM verification."
+            status=1
+          fi
+          exit "${status}"

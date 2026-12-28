@@ -15,7 +15,8 @@ private/
 # test and coverage artefacts
 *.test
 *.out
-coverage.*
+coverage.out
+coverage.html
 
 # editor and OS noise
 .DS_Store

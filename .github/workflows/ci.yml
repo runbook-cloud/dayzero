@@ -1,0 +1,493 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      lab:
+        description: "Optional single ready lab to verify (for example, fleet-health)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  GOTOOLCHAIN: local
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  hygiene:
+    name: Hygiene and static checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+
+      - name: Install pinned shellcheck, actionlint, and zizmor
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin_dir="${HOME}/.local/bin"
+          mkdir -p "${bin_dir}"
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "${tmp_dir}"' EXIT
+
+          curl -fsSL -o "${tmp_dir}/shellcheck.tar.xz" \
+            "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+          echo "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754  ${tmp_dir}/shellcheck.tar.xz" | sha256sum -c -
+          tar -xJf "${tmp_dir}/shellcheck.tar.xz" -C "${tmp_dir}"
+          install -m 0755 "${tmp_dir}/shellcheck-v0.12.0/shellcheck" "${bin_dir}/shellcheck"
+
+          curl -fsSL -o "${tmp_dir}/actionlint.tar.gz" \
+            "https://github.com/rhysd/actionlint/releases/download/v1.7.7/actionlint_1.7.7_linux_amd64.tar.gz"
+          echo "023070a287cd8cccd71515fedc843f1985bf96c436b7effaecce67290e7e0757  ${tmp_dir}/actionlint.tar.gz" | sha256sum -c -
+          tar -xzf "${tmp_dir}/actionlint.tar.gz" -C "${tmp_dir}" actionlint
+          install -m 0755 "${tmp_dir}/actionlint" "${bin_dir}/actionlint"
+
+          curl -fsSL -o "${tmp_dir}/zizmor.tar.gz" \
+            "https://github.com/zizmorcore/zizmor/releases/download/v1.33.1/zizmor-x86_64-unknown-linux-gnu.tar.gz"
+          echo "3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43  ${tmp_dir}/zizmor.tar.gz" | sha256sum -c -
+          mkdir -p "${tmp_dir}/zizmor-extract"
+          tar -xzf "${tmp_dir}/zizmor.tar.gz" -C "${tmp_dir}/zizmor-extract"
+          zizmor_bin="$(find "${tmp_dir}/zizmor-extract" -type f -name zizmor -print -quit)"
+          install -m 0755 "${zizmor_bin}" "${bin_dir}/zizmor"
+
+          echo "${bin_dir}" >> "${GITHUB_PATH}"
+
+      - name: Check forbidden tracked directories and gitignore
+        shell: bash
+        run: |
+          set -euo pipefail
+          tracked="$(git ls-files work/ .state/ private/)"
+          if [ -n "${tracked}" ]; then
+            echo "ERROR: Forbidden tracked files found:"
+            echo "${tracked}"
+            exit 1
+          fi
+          for entry in "work/" ".state/" "private/"; do
+            if ! grep -Fx "${entry}" .gitignore >/dev/null; then
+              echo "ERROR: .gitignore is missing required entry: ${entry}"
+              exit 1
+            fi
+          done
+
+      - name: Check DCO Signed-off-by on pull requests
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          status=0
+          while IFS= read -r sha; do
+            [ -n "${sha}" ] || continue
+            msg="$(git log -1 --format=%B "${sha}")"
+            if ! printf '%s\n' "${msg}" | grep -E '^Signed-off-by: .+ <.+@.+>$' >/dev/null; then
+              echo "ERROR: Commit ${sha} is missing a DCO Signed-off-by trailer."
+              status=1
+            fi
+          done < <(git rev-list --no-merges "${BASE_SHA}..${HEAD_SHA}")
+          exit "${status}"
+
+      - name: Check no ~/.kube/config usage in executable code
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          while IFS= read -r file; do
+            [ -n "${file}" ] || continue
+            case "${file}" in
+              *.md|*_test.go|labs/*/work/*)
+                continue
+                ;;
+            esac
+            hits="$(grep -nE '(~/\.kube/config|[$]HOME/\.kube|[$]\{HOME\}/\.kube|UserHomeDir.*kube|NewDefaultClientConfigLoadingRules)' "${file}" | grep -vE '^[0-9]+:[[:space:]]*(#|//)' | grep -vE '(#|//)[[:space:]]*dayzero:kubeconfig-guard' || true)"
+            if [ -n "${hits}" ]; then
+              echo "ERROR: Forbidden ~/.kube/config reference in ${file}:"
+              echo "${hits}"
+              status=1
+            fi
+          done < <(git ls-files Makefile scripts/ tools/ labs/)
+          exit "${status}"
+
+      - name: Check spoiler integrity
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          while IFS= read -r file; do
+            [ -n "${file}" ] || continue
+            if grep -nE '(^|[^a-zA-Z0-9_])solution/' "${file}" >/dev/null; then
+              echo "ERROR: Starter file references solution/: ${file}"
+              status=1
+            fi
+          done < <(git ls-files 'labs/*/starter/*')
+
+          while IFS= read -r readme; do
+            [ -n "${readme}" ] || continue
+            if grep -n '<!-- dayzero:' "${readme}" >/dev/null; then
+              echo "ERROR: Design README must not contain dayzero markers: ${readme}"
+              status=1
+            fi
+          done < <(git ls-files 'designs/*/README.md')
+
+          while IFS= read -r guide; do
+            [ -n "${guide}" ] || continue
+            for marker in \
+              "<!-- dayzero:facts -->" \
+              "<!-- /dayzero:facts -->" \
+              "<!-- dayzero:change -->" \
+              "<!-- /dayzero:change -->" \
+              "<!-- dayzero:scoring -->" \
+              "<!-- /dayzero:scoring -->"; do
+              if ! grep -F "${marker}" "${guide}" >/dev/null; then
+                echo "ERROR: Missing marker '${marker}' in ${guide}"
+                status=1
+              fi
+            done
+          done < <(git ls-files 'designs/*/interviewer.md')
+          exit "${status}"
+
+      - name: Check certification matrix drift
+        shell: bash
+        run: make certs-check
+
+      - name: Run shellcheck and pipe safety checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          scripts=()
+          while IFS= read -r f; do
+            [ -n "${f}" ] || continue
+            scripts+=("${f}")
+          done < <(git ls-files 'scripts/*.sh' 'labs/*/env/*.sh' 'labs/*/solution/*.sh')
+          if [ "${#scripts[@]}" -gt 0 ]; then
+            shellcheck -S style "${scripts[@]}"
+          fi
+          make pipes
+
+      - name: Run actionlint and zizmor
+        shell: bash
+        run: |
+          set -euo pipefail
+          actionlint
+          zizmor --offline --min-severity medium .github/workflows/
+
+      - name: Smoke check make list
+        shell: bash
+        run: make list
+
+  go-checks:
+    name: Go formatting, vet, lint, and tool tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+
+      - name: Install pinned golangci-lint and govulncheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin_dir="${HOME}/.local/bin"
+          mkdir -p "${bin_dir}"
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "${tmp_dir}"' EXIT
+
+          curl -fsSL -o "${tmp_dir}/golangci-lint.tar.gz" \
+            "https://github.com/golangci/golangci-lint/releases/download/v2.16.0/golangci-lint-2.16.0-linux-amd64.tar.gz"
+          echo "9bb2f6f4a1d527a30f4dbf185efcb6435e86578f3bef62eb0a476467ca15e758  ${tmp_dir}/golangci-lint.tar.gz" | sha256sum -c -
+          tar -xzf "${tmp_dir}/golangci-lint.tar.gz" -C "${tmp_dir}"
+          install -m 0755 "${tmp_dir}/golangci-lint-2.16.0-linux-amd64/golangci-lint" "${bin_dir}/golangci-lint"
+
+          GOBIN="${bin_dir}" go install golang.org/x/vuln/cmd/govulncheck@v1.8.0
+          echo "${bin_dir}" >> "${GITHUB_PATH}"
+
+      - name: Check gofmt, go vet, and golangci-lint across all Go modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo_root="$(pwd)"
+          while IFS= read -r mod; do
+            [ -n "${mod}" ] || continue
+            dir="$(dirname "${mod}")"
+            echo "=== Checking Go module: ${dir} ==="
+            (
+              cd "${dir}"
+              unformatted="$(gofmt -l .)"
+              if [ -n "${unformatted}" ]; then
+                echo "ERROR: Unformatted Go files in ${dir}:"
+                echo "${unformatted}"
+                exit 1
+              fi
+              go vet ./...
+              golangci-lint run --config "${repo_root}/.golangci.yml" ./...
+            )
+          done < <(find tools labs -name go.mod -not -path '*/work/*' | sort)
+
+      - name: Run tools unit tests and govulncheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          (
+            cd tools
+            go test -race -count=1 -cover ./...
+            govulncheck ./...
+          )
+
+  detect-changes:
+    name: Detect changed ready labs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      verify_labs: ${{ steps.plan.outputs.verify_labs }}
+      skipped_labs: ${{ steps.plan.outputs.skipped_labs }}
+      has_verify: ${{ steps.plan.outputs.has_verify }}
+      has_skipped: ${{ steps.plan.outputs.has_skipped }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+
+      - name: Compute lab verification matrix
+        id: plan
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_LAB: ${{ inputs.lab }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          query_field() {
+            (cd tools && go run ./list -query "$1" -field "$2")
+          }
+
+          candidates=()
+          add_candidate() {
+            local target="$1"
+            local existing
+            for existing in "${candidates[@]:-}"; do
+              if [ "${existing}" = "${target}" ]; then
+                return 0
+              fi
+            done
+            candidates+=("${target}")
+          }
+
+          if [ "${EVENT_NAME}" = "workflow_dispatch" ] && [ -n "${INPUT_LAB}" ]; then
+            if [ ! -f "labs/${INPUT_LAB}/lab.yaml" ]; then
+              echo "ERROR: Unknown lab '${INPUT_LAB}'."
+              exit 1
+            fi
+            lab_status="$(query_field "${INPUT_LAB}" status)"
+            if [ "${lab_status}" != "ready" ]; then
+              echo "ERROR: Lab '${INPUT_LAB}' has status '${lab_status}', not 'ready'."
+              exit 1
+            fi
+            add_candidate "${INPUT_LAB}"
+          elif [ "${EVENT_NAME}" = "workflow_dispatch" ]; then
+            for yaml in labs/*/lab.yaml; do
+              [ -f "${yaml}" ] || continue
+              lab="$(basename "$(dirname "${yaml}")")"
+              if [ "$(query_field "${lab}" status)" = "ready" ]; then
+                add_candidate "${lab}"
+              fi
+            done
+          else
+            changed_files=""
+            if [ "${EVENT_NAME}" = "pull_request" ]; then
+              changed_files="$(git diff --name-only "${PR_BASE_SHA}...HEAD")"
+            elif [ -z "${PUSH_BEFORE}" ] || [ "${PUSH_BEFORE}" = "0000000000000000000000000000000000000000" ]; then
+              for yaml in labs/*/lab.yaml; do
+                [ -f "${yaml}" ] || continue
+                lab="$(basename "$(dirname "${yaml}")")"
+                if [ "$(query_field "${lab}" status)" = "ready" ]; then
+                  add_candidate "${lab}"
+                fi
+              done
+            else
+              changed_files="$(git diff --name-only "${PUSH_BEFORE}..HEAD")"
+            fi
+
+            infra_changed=0
+            while IFS= read -r path; do
+              [ -n "${path}" ] || continue
+              case "${path}" in
+                labs/*/*)
+                  lab="$(printf '%s\n' "${path}" | cut -d/ -f2)"
+                  if [ -f "labs/${lab}/lab.yaml" ] && [ "$(query_field "${lab}" status)" = "ready" ]; then
+                    add_candidate "${lab}"
+                  fi
+                  ;;
+                Makefile|scripts/*|tools/*|.github/workflows/ci.yml)
+                  infra_changed=1
+                  ;;
+              esac
+            done <<< "${changed_files}"
+
+            if [ "${infra_changed}" -eq 1 ] && [ -f "labs/fleet-health/lab.yaml" ] && [ "$(query_field fleet-health status)" = "ready" ]; then
+              add_candidate "fleet-health"
+            fi
+          fi
+
+          verify_json="[]"
+          skipped_json="[]"
+          for lab in "${candidates[@]:-}"; do
+            [ -n "${lab}" ] || continue
+            ci_verify="$(query_field "${lab}" ci.verify)"
+            if [ "${ci_verify}" = "true" ]; then
+              verify_json="$(jq -c --arg l "${lab}" '. + [$l]' <<< "${verify_json}")"
+            else
+              reason="$(query_field "${lab}" ci.skip_reason)"
+              skipped_json="$(jq -c --arg l "${lab}" --arg r "${reason}" '. + [{"lab": $l, "reason": $r}]' <<< "${skipped_json}")"
+              echo "::notice title=Skipped CI verification for ${lab}::${reason:-ci.verify is false}. Run locally: make verify LAB=${lab}"
+            fi
+          done
+
+          has_verify="false"
+          if [ "$(jq 'length' <<< "${verify_json}")" -gt 0 ]; then
+            has_verify="true"
+          fi
+          has_skipped="false"
+          if [ "$(jq 'length' <<< "${skipped_json}")" -gt 0 ]; then
+            has_skipped="true"
+          fi
+
+          {
+            echo "verify_labs=${verify_json}"
+            echo "skipped_labs=${skipped_json}"
+            echo "has_verify=${has_verify}"
+            echo "has_skipped=${has_skipped}"
+          } >> "${GITHUB_OUTPUT}"
+
+  verify-labs:
+    name: Verify lab (${{ matrix.lab }})
+    needs:
+      - hygiene
+      - go-checks
+      - detect-changes
+    if: ${{ needs.detect-changes.outputs.has_verify == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: ${{ fromJson(needs.detect-changes.outputs.verify_labs) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+
+      - name: Reclaim runner disk space for heavy labs
+        shell: bash
+        env:
+          LAB: ${{ matrix.lab }}
+        run: |
+          set -euo pipefail
+          ram_gb="$(cd tools && go run ./list -query "${LAB}" -field needs.ram_gb)"
+          if awk -v r="${ram_gb:-0}" 'BEGIN { exit !(r + 0 >= 4) }'; then
+            sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
+          fi
+
+      - name: Install pinned kind, kubectl, and helm
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin_dir="${HOME}/.local/bin"
+          mkdir -p "${bin_dir}"
+          tmp_dir="$(mktemp -d)"
+          trap 'rm -rf "${tmp_dir}"' EXIT
+
+          curl -fsSL -o "${tmp_dir}/kind" \
+            "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64"
+          echo "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d  ${tmp_dir}/kind" | sha256sum -c -
+          install -m 0755 "${tmp_dir}/kind" "${bin_dir}/kind"
+
+          curl -fsSL -o "${tmp_dir}/kubectl" \
+            "https://dl.k8s.io/release/v1.37.4/bin/linux/amd64/kubectl"
+          echo "dbb78632a3ce9f64c5dbe98bf4200d3063ef67f806745cdf95caf0e1497f4ca8  ${tmp_dir}/kubectl" | sha256sum -c -
+          install -m 0755 "${tmp_dir}/kubectl" "${bin_dir}/kubectl"
+
+          curl -fsSL -o "${tmp_dir}/helm.tar.gz" \
+            "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz"
+          echo "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656  ${tmp_dir}/helm.tar.gz" | sha256sum -c -
+          tar -xzf "${tmp_dir}/helm.tar.gz" -C "${tmp_dir}"
+          install -m 0755 "${tmp_dir}/linux-amd64/helm" "${bin_dir}/helm"
+
+          echo "${bin_dir}" >> "${GITHUB_PATH}"
+
+      - name: Run make verify
+        shell: bash
+        env:
+          LAB: ${{ matrix.lab }}
+        run: make verify LAB="${LAB}"
+
+      - name: Nothing left behind
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=0
+          if command -v kind >/dev/null 2>&1; then
+            clusters="$(kind get clusters 2>/dev/null || true)"
+            if [ -n "${clusters}" ]; then
+              echo "ERROR: Leftover kind clusters found:"
+              echo "${clusters}"
+              status=1
+            fi
+          fi
+          containers="$(docker ps -aq --filter label=dev.dayzero.managed=true)"
+          if [ -n "${containers}" ]; then
+            echo "ERROR: Leftover dayzero Docker containers found:"
+            echo "${containers}"
+            status=1
+          fi
+          if [ -e "${HOME}/.kube/config" ]; then
+            echo "ERROR: ~/.kube/config was created during verification."
+            status=1
+          fi
+          exit "${status}"

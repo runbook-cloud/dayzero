@@ -1,0 +1,67 @@
+name: CodeQL
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+env:
+  GOTOOLCHAIN: local
+
+jobs:
+  analyze:
+    name: Analyze Go modules
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.5"
+          cache: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          languages: go
+          build-mode: manual
+
+      - name: Build all Go modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r mod; do
+            [ -n "${mod}" ] || continue
+            dir="$(dirname "${mod}")"
+            echo "=== Building ${dir} for CodeQL ==="
+            (
+              cd "${dir}"
+              go build ./...
+              while IFS= read -r pkg; do
+                [ -n "${pkg}" ] || continue
+                go test -c -o /dev/null "${pkg}"
+              done < <(go list ./...)
+            )
+          done < <(find tools labs -name go.mod -not -path '*/work/*' | sort)
+
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          category: "/language:go"
