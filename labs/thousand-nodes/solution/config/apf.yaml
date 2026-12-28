@@ -1,0 +1,43 @@
+apiVersion: flowcontrol.apiserver.k8s.io/v1
+kind: PriorityLevelConfiguration
+metadata:
+  name: wren-scale-guard
+spec:
+  type: Limited
+  limited:
+    nominalConcurrencyShares: 20
+    lendablePercent: 50
+    limitResponse:
+      type: Queue
+      queuing:
+        queues: 16
+        handSize: 4
+        queueLengthLimit: 50
+---
+apiVersion: flowcontrol.apiserver.k8s.io/v1
+kind: FlowSchema
+metadata:
+  name: wren-scale-guard
+spec:
+  matchingPrecedence: 2000
+  priorityLevelConfiguration:
+    name: wren-scale-guard
+  distinguisherMethod:
+    type: ByUser
+  rules:
+    - subjects:
+        - kind: ServiceAccount
+          serviceAccount:
+            name: wren-scale-client
+            namespace: ledger-scale
+      resourceRules:
+        - apiGroups:
+            - ""
+          namespaces:
+            - "*"
+          resources:
+            - nodes
+            - pods
+          verbs:
+            - list
+            - watch

@@ -4,7 +4,7 @@ title: "Scale and tune a 1,000-node Kubernetes control plane with KWOK"
 track: core
 level: advanced
 hours: "4-6"
-status: planned
+status: ready
 language: mixed
 needs:
   docker: true

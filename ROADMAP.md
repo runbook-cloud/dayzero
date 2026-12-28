@@ -64,7 +64,7 @@
 | 2 | `write-a-controller` | Ready | PASS | PASS | ~587 MiB | Single-node `kind` + `wren-operator` |
 | 3 | `cluster-from-scratch` | Ready | PASS | Pending push | ~2.19 GiB used (6 GiB VM alloc) | 3 x 2 GiB Lima VMs (`cp1`..`cp3`), HA K8s `v1.37.4` from scratch |
 | 4 | `pod-network-by-hand` | Ready | PASS | Pending push | ~366 MiB used (2 GiB VM alloc) | 1 x 2 GiB Lima VM, stdlib Go CNI v1.0.0 (`wren-cni`) |
-| 5 | `thousand-nodes` | Planned | - | - | - | - |
+| 5 | `thousand-nodes` | Ready | PASS | Pending push | ~1.15 GiB peak | Single-node `kind` + KWOK `v0.8.0` (1,000 nodes + 200-400 pods + APF) |
 | 6 | `fleet-rollout` | Planned | - | - | - | - |
 | 7 | `slo-and-alerts` | Planned | - | - | - | - |
 | 8 | `safe-canary` | Planned | - | - | - | - |
