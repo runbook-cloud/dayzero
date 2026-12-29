@@ -5,6 +5,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"os"
@@ -325,7 +326,10 @@ func startOperator(t *testing.T, bin string, kc string, extraArgs ...string) *ru
 	})
 
 	// Wait until /healthz responds 200.
-	client := &http.Client{Timeout: 500 * time.Millisecond}
+	client := &http.Client{
+		Timeout:   500 * time.Millisecond,
+		Transport: &http.Transport{DisableKeepAlives: true},
+	}
 	waitUntil(t, 15*time.Second, "operator /healthz 200", func() (bool, error) {
 		select {
 		case err := <-op.waitDone:
@@ -337,6 +341,7 @@ func startOperator(t *testing.T, bin string, kc string, extraArgs ...string) *ru
 		if err != nil {
 			return false, nil
 		}
+		_, _ = io.Copy(io.Discard, resp.Body)
 		_ = resp.Body.Close()
 		return resp.StatusCode == http.StatusOK, nil
 	})
@@ -803,10 +808,15 @@ func Test06_CleanShutdownAndKubeconfigIsolation(t *testing.T) {
 
 	// 2. Clean SIGTERM shutdown returns exit code 0 with zero race warnings.
 	op := startOperator(t, bin, kc)
-	resp, err := http.Get("http://" + op.probeAddr + "/readyz")
+	probeClient := &http.Client{
+		Timeout:   2 * time.Second,
+		Transport: &http.Transport{DisableKeepAlives: true},
+	}
+	resp, err := probeClient.Get("http://" + op.probeAddr + "/readyz")
 	if err != nil {
 		t.Fatalf("GET /readyz: %v", err)
 	}
+	_, _ = io.Copy(io.Discard, resp.Body)
 	_ = resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("expected /readyz 200, got %d", resp.StatusCode)
