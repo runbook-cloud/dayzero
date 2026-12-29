@@ -1,0 +1,14 @@
+# TODO: Add service.cilium.io/global: "true" and service.cilium.io/shared: "true"
+# annotations so west shares its phoenix-payments endpoints with east.
+apiVersion: v1
+kind: Service
+metadata:
+  name: phoenix-payments
+  namespace: phoenix
+spec:
+  selector:
+    app: phoenix-payments
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

@@ -85,7 +85,7 @@
 | 23 | `trust-between-services` | Ready | PASS | Pending push | ~958 MiB | `kind` + Istio `1.32.2` (`base`/`istiod` Helm), `STRICT` mTLS, JWT `RequestAuthentication`, L7 `AuthorizationPolicy` |
 | 24 | `traffic-under-control` | Ready | PASS | Pending push | ~1.04 GiB | `kind` + Istio `1.32.2` (`REGISTRY_ONLY`, DNS capture), `VirtualService`, `DestinationRule`, `outlierDetection`, `ServiceEntry` |
 | 25 | `network-with-identity` | Ready | PASS | Pending push | ~1019 MiB | `kind` `v1.36.4` + Cilium `v1.20.6` (eBPF KPR, Hubble, L7 Envoy `CiliumNetworkPolicy`) |
-| 26 | `two-clusters-one-network` | Planned | - | - | - | - |
+| 26 | `two-clusters-one-network` | Ready | PASS | Pending push | ~2.16 GiB | 2 x `kind` `v1.36.4` + Cilium `v1.20.6` Cluster Mesh (global Service failover, BGP v2, Egress Gateway) |
 | 27 | `rules-that-enforce-themselves` | Planned | - | - | - | - |
 | 28 | `portal-for-developers` | Planned | - | - | - | - |
 | 29 | `self-service-platform` | Planned | - | - | - | - |

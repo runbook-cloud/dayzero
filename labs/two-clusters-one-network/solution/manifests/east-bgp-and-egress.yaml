@@ -1,0 +1,57 @@
+apiVersion: cilium.io/v2
+kind: CiliumBGPAdvertisement
+metadata:
+  name: phoenix-pod-cidr-adv
+  labels:
+    bgp: phoenix
+spec:
+  advertisements:
+    - advertisementType: PodCIDR
+---
+apiVersion: cilium.io/v2
+kind: CiliumBGPPeerConfig
+metadata:
+  name: phoenix-tor-peer
+spec:
+  timers:
+    holdTimeSeconds: 9
+    keepAliveTimeSeconds: 3
+  families:
+    - afi: ipv4
+      safi: unicast
+      advertisements:
+        matchLabels:
+          bgp: phoenix
+---
+apiVersion: cilium.io/v2
+kind: CiliumBGPClusterConfig
+metadata:
+  name: phoenix-bgp-east
+spec:
+  nodeSelector: {}
+  bgpInstances:
+    - name: east-asn
+      localASN: 64512
+      peers:
+        - name: tor-switch
+          peerASN: 64500
+          peerAddress: 192.0.2.1
+          peerConfigRef:
+            name: phoenix-tor-peer
+---
+apiVersion: cilium.io/v2
+kind: CiliumEgressGatewayPolicy
+metadata:
+  name: phoenix-egress-east
+spec:
+  selectors:
+    - podSelector:
+        matchLabels:
+          io.kubernetes.pod.namespace: phoenix
+          app: phoenix-caller
+  destinationCIDRs:
+    - 203.0.113.0/24
+  egressGateway:
+    nodeSelector:
+      matchLabels:
+        kubernetes.io/os: linux

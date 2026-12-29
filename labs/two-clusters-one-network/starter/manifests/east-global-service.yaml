@@ -1,0 +1,16 @@
+# TODO: Add service.cilium.io/global: "true" and service.cilium.io/shared: "true"
+# annotations so Cilium Cluster Mesh federates phoenix-payments across east and west.
+# Also add manifests/east-bgp-and-egress.yaml with CiliumBGPAdvertisement,
+# CiliumBGPPeerConfig, CiliumBGPClusterConfig, and CiliumEgressGatewayPolicy.
+apiVersion: v1
+kind: Service
+metadata:
+  name: phoenix-payments
+  namespace: phoenix
+spec:
+  selector:
+    app: phoenix-payments
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

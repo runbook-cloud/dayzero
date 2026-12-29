@@ -4,7 +4,7 @@ title: "Connect clusters with Cilium Cluster Mesh, BGP Control Plane, and Egress
 track: certification
 level: advanced
 hours: "5-7"
-status: planned
+status: ready
 language: yaml
 needs:
   docker: true
@@ -17,7 +17,6 @@ needs:
     - kind
     - kubectl
     - helm
-    - cilium
 test_timeout: 10m
 verify_clean_reprovision: true
 ci:
