@@ -1,0 +1,5 @@
+# TODO: route severity=critical alerts to http://wren-alert-sink.observability.svc.cluster.local:9099/webhook
+route:
+  receiver: default
+receivers:
+  - name: default

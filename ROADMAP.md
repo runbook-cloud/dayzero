@@ -78,7 +78,7 @@
 | 16 | `edge-proxy` | Ready | PASS | Pending push | ~26 MiB footprint (~197 MiB race test) | Pure Go reverse proxy (`wren-edge`), token-bucket RL, idempotent retries, circuit breaker |
 | 17 | `store-that-survives` | Ready | PASS | Pending push | ~27 MiB footprint (~196 MiB race test) | Pure Go crash-safe KV store (`wren-kv`), CRC32 WAL + fsync, torn-tail recovery, atomic snapshots |
 | 18 | `clusters-as-code` | Ready | PASS | Pending push | ~614 MiB | `kind` + OpenTofu (`modules/tenant`, `tofu test` mocks, isolated state, drift remediation) |
-| 19 | `metrics-that-answer-questions` | Planned | - | - | - | - |
+| 19 | `metrics-that-answer-questions` | Ready | PASS | Pending push | ~695 MiB | `kind` + Prometheus `v3.17.0` (`kubernetes_sd_configs`, PromQL, rules) + Alertmanager `v0.35.1` |
 | 20 | `one-request-many-signals` | Planned | - | - | - | - |
 | 21 | `jobs-as-graphs` | Planned | - | - | - | - |
 | 22 | `two-ways-to-reconcile` | Planned | - | - | - | - |

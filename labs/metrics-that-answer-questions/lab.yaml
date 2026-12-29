@@ -4,7 +4,7 @@ title: "Instrument services, write PromQL, and alert with Prometheus (PCA)"
 track: certification
 level: intermediate
 hours: "5-7"
-status: planned
+status: ready
 language: mixed
 needs:
   docker: true

@@ -1,0 +1,15 @@
+route:
+  receiver: wren-sink
+  group_wait: 2s
+  group_interval: 5s
+  repeat_interval: 1m
+  routes:
+    - matchers:
+        - severity="critical"
+      receiver: wren-sink
+
+receivers:
+  - name: wren-sink
+    webhook_configs:
+      - url: http://wren-alert-sink.observability.svc.cluster.local:9099/webhook
+        send_resolved: true

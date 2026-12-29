@@ -1,0 +1,16 @@
+groups:
+  - name: phoenix-recording
+    rules:
+      - record: phoenix:http_requests:rate1m
+        expr: sum by (service, code) (rate(phoenix_http_requests_total[1m]))
+      - record: phoenix:http_request_duration_seconds:p95
+        expr: histogram_quantile(0.95, sum by (le, service) (rate(phoenix_http_request_duration_seconds_bucket[1m])))
+  - name: phoenix-alerting
+    rules:
+      - alert: WrenQueueLagHigh
+        expr: wren_queue_lag_seconds > 30
+        for: 5s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Settlement queue lag exceeded 30s"

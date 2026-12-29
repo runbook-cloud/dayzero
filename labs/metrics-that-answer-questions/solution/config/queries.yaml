@@ -1,0 +1,5 @@
+rate_by_code: "sum by (code) (rate(phoenix_http_requests_total[1m]))"
+p95_latency: "histogram_quantile(0.95, sum by (le) (rate(phoenix_http_request_duration_seconds_bucket[1m])))"
+enriched_with_owner: "sum by (service) (rate(phoenix_http_requests_total[1m])) * on(service) group_left(owner, tier) phoenix_service_info"
+avg_queue_depth: "avg_over_time(phoenix_queue_depth[1m])"
+sample_freshness: "time() - timestamp(phoenix_queue_depth)"
