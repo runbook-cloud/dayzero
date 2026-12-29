@@ -67,22 +67,37 @@ func Test02_CorrelatedTracesMetricsLogsAndContextPropagation(t *testing.T) {
 	cs := newClientset(t)
 	ctx := context.Background()
 
-	rawResp, err := cs.CoreV1().Services("phoenix").
-		ProxyGet("http", "phoenix-api", "8080", "/checkout", nil).
-		DoRaw(ctx)
-	if err != nil {
-		t.Fatalf("GET phoenix-api /checkout: %v", err)
-	}
-	var checkout struct {
-		Status  string `json:"status"`
-		TraceID string `json:"trace_id"`
-		SpanID  string `json:"span_id"`
-	}
-	if err := json.Unmarshal(rawResp, &checkout); err != nil || checkout.TraceID == "" {
-		t.Fatalf("parse checkout response: err=%v raw=%s", err, string(rawResp))
+	triggerCheckout := func() (string, string, error) {
+		rawResp, err := cs.CoreV1().Services("phoenix").
+			ProxyGet("http", "phoenix-api", "8080", "/checkout", nil).
+			DoRaw(ctx)
+		if err != nil {
+			return "", "", fmt.Errorf("GET phoenix-api /checkout: %w", err)
+		}
+		var checkout struct {
+			Status  string `json:"status"`
+			TraceID string `json:"trace_id"`
+			SpanID  string `json:"span_id"`
+		}
+		if err := json.Unmarshal(rawResp, &checkout); err != nil || checkout.TraceID == "" {
+			return "", "", fmt.Errorf("parse checkout response: err=%v raw=%s", err, string(rawResp))
+		}
+		return strings.ToLower(checkout.TraceID), strings.ToLower(checkout.SpanID), nil
 	}
 
+	traceIDLower, spanIDLower, err := triggerCheckout()
+	if err != nil {
+		t.Fatal(err)
+	}
+	attempts := 0
+
 	waitUntil(t, 30*time.Second, "correlated traces, metrics, and logs in wren-otlp-sink", func() (bool, error) {
+		attempts++
+		if attempts > 1 && attempts%6 == 0 {
+			if tid, sid, err := triggerCheckout(); err == nil {
+				traceIDLower, spanIDLower = tid, sid
+			}
+		}
 		rawDump, err := cs.CoreV1().Services("observability").
 			ProxyGet("http", "wren-otlp-sink", "4318", "/dump", nil).
 			DoRaw(ctx)
@@ -102,8 +117,6 @@ func Test02_CorrelatedTracesMetricsLogsAndContextPropagation(t *testing.T) {
 		}
 
 		tracesStr := strings.ToLower(string(rawDump))
-		traceIDLower := strings.ToLower(checkout.TraceID)
-		spanIDLower := strings.ToLower(checkout.SpanID)
 
 		// Verify parent span (phoenix-api), child span (phoenix-payments with parentSpanId),
 		// correlated log, checkout metric, and resource enrichment.

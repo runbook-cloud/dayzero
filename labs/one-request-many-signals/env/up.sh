@@ -237,12 +237,15 @@ data:
     import http.server, json, os, socketserver, time, urllib.request
     OTLP = "http://otel-collector.observability.svc.cluster.local:4318"
     def emit(path, payload):
-        req = urllib.request.Request(OTLP + path, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=2.0) as r:
-                r.read()
-        except Exception:
-            pass
+        data = json.dumps(payload).encode()
+        for _ in range(3):
+            req = urllib.request.Request(OTLP + path, data=data, headers={"Content-Type": "application/json"}, method="POST")
+            try:
+                with urllib.request.urlopen(req, timeout=2.0) as r:
+                    r.read()
+                return
+            except Exception:
+                time.sleep(0.3)
     class H(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
             tp = self.headers.get("traceparent", "")
@@ -336,12 +339,15 @@ data:
     OTLP = "http://otel-collector.observability.svc.cluster.local:4318"
     PAYMENTS = "http://phoenix-payments.phoenix.svc.cluster.local:8080/charge"
     def emit(path, payload):
-        req = urllib.request.Request(OTLP + path, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=2.0) as r:
-                r.read()
-        except Exception:
-            pass
+        data = json.dumps(payload).encode()
+        for _ in range(3):
+            req = urllib.request.Request(OTLP + path, data=data, headers={"Content-Type": "application/json"}, method="POST")
+            try:
+                with urllib.request.urlopen(req, timeout=2.0) as r:
+                    r.read()
+                return
+            except Exception:
+                time.sleep(0.3)
     class H(http.server.BaseHTTPRequestHandler):
         def do_GET(self):
             trace_id = os.urandom(16).hex()
