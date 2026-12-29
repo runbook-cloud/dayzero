@@ -74,7 +74,7 @@
 | 12 | `game-day` | Ready | PASS | Pending push | ~1.04 GiB | `kind` + Chaos Mesh `v2.8.10` + `phoenix` incident remediation & postmortem |
 | 13 | `triage-assistant` | Ready | PASS | Pending push | ~9.1 MiB CLI (~195 MiB race test) | Pure Go CLI `wren-triage` (policy allowlist, prompt-injection defense, hash-chained audit) |
 | 14 | `commit-to-cluster` | Ready | PASS | Pending push | ~1.00 GiB | `kind` + local OCI registry + Trivy `v0.77.0` + Cosign `v3.1.7` + Kyverno `v1.20.0` (`ImageValidatingPolicy`) |
-| 15 | `job-runner` | Planned | - | - | - | - |
+| 15 | `job-runner` | Ready | PASS | Pending push | ~25 MiB footprint (~204 MiB race test) | Pure Go bounded worker pool (`wren-jobs`), `429` backpressure, retries/DLQ, `pprof`, drain |
 | 16 | `edge-proxy` | Planned | - | - | - | - |
 | 17 | `store-that-survives` | Planned | - | - | - | - |
 | 18 | `clusters-as-code` | Planned | - | - | - | - |
