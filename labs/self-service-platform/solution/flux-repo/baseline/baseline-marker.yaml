@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: platform-baseline-marker
+  namespace: platform-ops
+data:
+  reconciled-by: flux
+  platform-version: "1.0"

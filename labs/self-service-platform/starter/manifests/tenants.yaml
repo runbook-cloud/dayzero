@@ -1,0 +1,8 @@
+# TODO: Add pod-security.kubernetes.io/enforce: restricted, ResourceQuota,
+# LimitRange, least-privilege Role/RoleBinding, StorageClass ledger-fast,
+# PlatformApp CRD with CEL validation, HPA/PDB/FinOps+DORA metrics, Flux
+# baseline reconciliation, and remediate all 5 injected faults in platform-ops.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: team-payments

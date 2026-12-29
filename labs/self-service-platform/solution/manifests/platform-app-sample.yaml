@@ -1,0 +1,9 @@
+apiVersion: platform.ledger.io/v1alpha1
+kind: PlatformApp
+metadata:
+  name: phoenix-checkout
+  namespace: team-payments
+spec:
+  owner: team-payments
+  tier: critical
+  replicas: 2

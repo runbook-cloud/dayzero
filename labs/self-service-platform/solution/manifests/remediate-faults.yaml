@@ -1,0 +1,42 @@
+# Fix Fault 1: point Service/phoenix-billing to app: phoenix-billing.
+apiVersion: v1
+kind: Service
+metadata:
+  name: phoenix-billing
+  namespace: platform-ops
+spec:
+  selector:
+    app: phoenix-billing
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+# Fix Fault 2: create missing ConfigMap billing-config.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: billing-config
+  namespace: platform-ops
+data:
+  BILLING_MODE: production
+---
+# Fix Fault 3: allow ingress from platform-probe to phoenix-billing on port 8080.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: block-all-billing
+  namespace: platform-ops
+spec:
+  podSelector:
+    matchLabels:
+      app: phoenix-billing
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: platform-probe
+      ports:
+        - protocol: TCP
+          port: 8080

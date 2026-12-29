@@ -4,7 +4,7 @@ title: "Build a multi-tenant self-service platform with Crossplane, OpenCost, an
 track: certification
 level: advanced
 hours: "8-10"
-status: planned
+status: ready
 language: mixed
 needs:
   docker: true
@@ -17,8 +17,6 @@ needs:
     - kind
     - kubectl
     - helm
-    - trivy
-    - cosign
 test_timeout: 10m
 verify_clean_reprovision: true
 ci:
