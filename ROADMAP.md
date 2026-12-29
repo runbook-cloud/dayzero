@@ -76,7 +76,7 @@
 | 14 | `commit-to-cluster` | Ready | PASS | Pending push | ~1.00 GiB | `kind` + local OCI registry + Trivy `v0.77.0` + Cosign `v3.1.7` + Kyverno `v1.20.0` (`ImageValidatingPolicy`) |
 | 15 | `job-runner` | Ready | PASS | Pending push | ~25 MiB footprint (~204 MiB race test) | Pure Go bounded worker pool (`wren-jobs`), `429` backpressure, retries/DLQ, `pprof`, drain |
 | 16 | `edge-proxy` | Ready | PASS | Pending push | ~26 MiB footprint (~197 MiB race test) | Pure Go reverse proxy (`wren-edge`), token-bucket RL, idempotent retries, circuit breaker |
-| 17 | `store-that-survives` | Planned | - | - | - | - |
+| 17 | `store-that-survives` | Ready | PASS | Pending push | ~27 MiB footprint (~196 MiB race test) | Pure Go crash-safe KV store (`wren-kv`), CRC32 WAL + fsync, torn-tail recovery, atomic snapshots |
 | 18 | `clusters-as-code` | Planned | - | - | - | - |
 | 19 | `metrics-that-answer-questions` | Planned | - | - | - | - |
 | 20 | `one-request-many-signals` | Planned | - | - | - | - |

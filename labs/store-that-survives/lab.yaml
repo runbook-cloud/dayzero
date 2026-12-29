@@ -4,7 +4,7 @@ title: "Build a crash-safe key-value store with a WAL and snapshots"
 track: extended
 level: advanced
 hours: "5-8"
-status: planned
+status: ready
 language: go
 needs:
   docker: false
