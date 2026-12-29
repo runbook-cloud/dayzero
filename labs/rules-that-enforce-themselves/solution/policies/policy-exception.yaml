@@ -1,0 +1,12 @@
+apiVersion: policies.kyverno.io/v1
+kind: PolicyException
+metadata:
+  name: exempt-phoenix-legacy-probe
+  namespace: phoenix
+spec:
+  policyRefs:
+    - name: require-ledger-pod-standards
+      kind: ValidatingPolicy
+  matchConditions:
+    - name: match-legacy-probe
+      expression: "object.metadata.name == 'phoenix-legacy-probe'"

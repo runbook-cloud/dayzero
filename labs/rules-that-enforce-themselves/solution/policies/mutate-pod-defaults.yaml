@@ -1,0 +1,28 @@
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
+metadata:
+  name: inject-ledger-defaults
+spec:
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        ledger.io/policy-scope: enforced
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: |
+          Object{
+            metadata: Object.metadata{
+              labels: {
+                "ledger.io/managed-by": "kyverno"
+              }
+            },
+            spec: Object.spec{
+              automountServiceAccountToken: false
+            }
+          }

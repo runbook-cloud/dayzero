@@ -1,0 +1,25 @@
+# TODO: Change validationActions to [Deny] and enforce both:
+# 1) label app.kubernetes.io/part-of=phoenix
+# 2) securityContext.runAsNonRoot == true on all containers.
+# Also add policies/policy-exception.yaml, policies/mutate-pod-defaults.yaml,
+# policies/generate-default-deny-netpol.yaml, policies/cleanup-temp-pods.yaml,
+# and cli-tests/kyverno-test.yaml.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-ledger-pod-standards
+spec:
+  validationActions:
+    - Audit
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        ledger.io/policy-scope: enforced
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["pods"]
+  validations:
+    - expression: "true"
+      message: "TODO: enforce phoenix label and runAsNonRoot"

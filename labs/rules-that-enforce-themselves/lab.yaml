@@ -4,7 +4,7 @@ title: "Write, test, and operate Kyverno admission, mutation, and image policies
 track: certification
 level: intermediate
 hours: "5-7"
-status: planned
+status: ready
 language: yaml
 needs:
   docker: true
@@ -14,11 +14,10 @@ needs:
   kwok: false
   ram_gb: 5
   tools:
+    - docker
     - kind
     - kubectl
     - helm
-    - kyverno
-    - cosign
 test_timeout: 10m
 verify_clean_reprovision: false
 ci:

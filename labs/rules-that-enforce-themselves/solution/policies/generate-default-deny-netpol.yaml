@@ -1,0 +1,32 @@
+apiVersion: policies.kyverno.io/v1
+kind: GeneratingPolicy
+metadata:
+  name: generate-tenant-default-deny
+spec:
+  matchConstraints:
+    objectSelector:
+      matchLabels:
+        ledger.io/tenant: "true"
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["namespaces"]
+  variables:
+    - name: targetNs
+      expression: "object.metadata.name"
+  generate:
+    - expression: |
+        generator.Apply(variables.targetNs, [
+          {
+            "apiVersion": dyn("networking.k8s.io/v1"),
+            "kind": dyn("NetworkPolicy"),
+            "metadata": dyn({
+              "name": "default-deny-ingress"
+            }),
+            "spec": dyn({
+              "podSelector": {},
+              "policyTypes": ["Ingress"]
+            })
+          }
+        ])

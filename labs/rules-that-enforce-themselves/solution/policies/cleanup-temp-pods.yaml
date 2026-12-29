@@ -1,0 +1,15 @@
+apiVersion: policies.kyverno.io/v1
+kind: DeletingPolicy
+metadata:
+  name: cleanup-ephemeral-debug-pods
+spec:
+  schedule: "*/5 * * * *"
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["*"]
+        resources: ["pods"]
+  conditions:
+    - name: is-ephemeral
+      expression: "has(object.metadata.labels) && 'ledger.io/ephemeral' in object.metadata.labels && object.metadata.labels['ledger.io/ephemeral'] == 'true'"
