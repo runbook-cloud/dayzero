@@ -1,0 +1,14 @@
+# TODO: Restrict ingress to app=phoenix-ledger so ONLY app=phoenix-checkout
+# can reach TCP port 8080, and ONLY HTTP GET /healthz and POST /entries are allowed.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: phoenix-ledger-policy
+  namespace: phoenix
+spec:
+  endpointSelector:
+    matchLabels:
+      app: phoenix-ledger
+  ingress:
+    - fromEntities:
+        - cluster

@@ -4,7 +4,7 @@ title: "Enforce Cilium eBPF networking, identity policies, Hubble, and WireGuard
 track: certification
 level: advanced
 hours: "5-7"
-status: planned
+status: ready
 language: yaml
 needs:
   docker: true
@@ -17,8 +17,6 @@ needs:
     - kind
     - kubectl
     - helm
-    - cilium
-    - hubble
 test_timeout: 10m
 verify_clean_reprovision: false
 ci:

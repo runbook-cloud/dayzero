@@ -84,7 +84,7 @@
 | 22 | `two-ways-to-reconcile` | Ready | PASS | Pending push | ~1.55 GiB | `kind` + Gitea `v28.5.0-rootless` + Argo CD `v3.6.7` + Flux `v2.10.2` (Kustomize, drift self-heal) |
 | 23 | `trust-between-services` | Ready | PASS | Pending push | ~958 MiB | `kind` + Istio `1.32.2` (`base`/`istiod` Helm), `STRICT` mTLS, JWT `RequestAuthentication`, L7 `AuthorizationPolicy` |
 | 24 | `traffic-under-control` | Ready | PASS | Pending push | ~1.04 GiB | `kind` + Istio `1.32.2` (`REGISTRY_ONLY`, DNS capture), `VirtualService`, `DestinationRule`, `outlierDetection`, `ServiceEntry` |
-| 25 | `network-with-identity` | Planned | - | - | - | - |
+| 25 | `network-with-identity` | Ready | PASS | Pending push | ~1019 MiB | `kind` `v1.36.4` + Cilium `v1.20.6` (eBPF KPR, Hubble, L7 Envoy `CiliumNetworkPolicy`) |
 | 26 | `two-clusters-one-network` | Planned | - | - | - | - |
 | 27 | `rules-that-enforce-themselves` | Planned | - | - | - | - |
 | 28 | `portal-for-developers` | Planned | - | - | - | - |

@@ -1,0 +1,23 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: phoenix-ledger-policy
+  namespace: phoenix
+spec:
+  endpointSelector:
+    matchLabels:
+      app: phoenix-ledger
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app: phoenix-checkout
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+          rules:
+            http:
+              - method: GET
+                path: "/healthz"
+              - method: POST
+                path: "/entries"
