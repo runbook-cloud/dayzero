@@ -1,0 +1,54 @@
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: phoenix-checkout
+  namespace: phoenix
+spec:
+  host: phoenix-checkout.phoenix.svc.cluster.local
+  subsets:
+    - name: v1
+      labels:
+        version: v1
+    - name: v2
+      labels:
+        version: v2
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: phoenix-checkout
+  namespace: phoenix
+spec:
+  hosts:
+    - phoenix-checkout.phoenix.svc.cluster.local
+  http:
+    - match:
+        - headers:
+            x-inject-fault:
+              exact: abort
+      fault:
+        abort:
+          httpStatus: 503
+          percentage:
+            value: 100
+      route:
+        - destination:
+            host: phoenix-checkout.phoenix.svc.cluster.local
+            subset: v1
+    - match:
+        - headers:
+            x-canary:
+              exact: "true"
+      route:
+        - destination:
+            host: phoenix-checkout.phoenix.svc.cluster.local
+            subset: v2
+    - route:
+        - destination:
+            host: phoenix-checkout.phoenix.svc.cluster.local
+            subset: v1
+          weight: 80
+        - destination:
+            host: phoenix-checkout.phoenix.svc.cluster.local
+            subset: v2
+          weight: 20

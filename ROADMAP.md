@@ -83,7 +83,7 @@
 | 21 | `jobs-as-graphs` | Ready | PASS | Pending push | ~1.36 GiB | `kind` + Argo Workflows `v4.1.8` (DAG/`withParam`) + Argo Events `v1.9.14` (JetStream) |
 | 22 | `two-ways-to-reconcile` | Ready | PASS | Pending push | ~1.55 GiB | `kind` + Gitea `v28.5.0-rootless` + Argo CD `v3.6.7` + Flux `v2.10.2` (Kustomize, drift self-heal) |
 | 23 | `trust-between-services` | Ready | PASS | Pending push | ~958 MiB | `kind` + Istio `1.32.2` (`base`/`istiod` Helm), `STRICT` mTLS, JWT `RequestAuthentication`, L7 `AuthorizationPolicy` |
-| 24 | `traffic-under-control` | Planned | - | - | - | - |
+| 24 | `traffic-under-control` | Ready | PASS | Pending push | ~1.04 GiB | `kind` + Istio `1.32.2` (`REGISTRY_ONLY`, DNS capture), `VirtualService`, `DestinationRule`, `outlierDetection`, `ServiceEntry` |
 | 25 | `network-with-identity` | Planned | - | - | - | - |
 | 26 | `two-clusters-one-network` | Planned | - | - | - | - |
 | 27 | `rules-that-enforce-themselves` | Planned | - | - | - | - |

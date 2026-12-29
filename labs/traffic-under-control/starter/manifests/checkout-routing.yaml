@@ -1,0 +1,16 @@
+# TODO: Define DestinationRule subsets (v1, v2) and VirtualService routes for:
+# 1) x-inject-fault: abort -> 100% HTTP 503 fault abort
+# 2) x-canary: true -> 100% subset v2
+# 3) default -> 80% subset v1 / 20% subset v2
+# Also add manifests/flaky-resilience.yaml and manifests/service-entry.yaml.
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: phoenix-checkout
+  namespace: phoenix
+spec:
+  host: phoenix-checkout.phoenix.svc.cluster.local
+  subsets:
+    - name: v1
+      labels:
+        version: v1

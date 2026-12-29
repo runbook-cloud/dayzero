@@ -1,0 +1,31 @@
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: phoenix-flaky
+  namespace: phoenix
+spec:
+  host: phoenix-flaky.phoenix.svc.cluster.local
+  trafficPolicy:
+    outlierDetection:
+      consecutive5xxErrors: 1
+      interval: 5s
+      baseEjectionTime: 30s
+      maxEjectionPercent: 100
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: phoenix-flaky
+  namespace: phoenix
+spec:
+  hosts:
+    - phoenix-flaky.phoenix.svc.cluster.local
+  http:
+    - timeout: 2s
+      retries:
+        attempts: 3
+        perTryTimeout: 1s
+        retryOn: 5xx,connect-failure,refused-stream
+      route:
+        - destination:
+            host: phoenix-flaky.phoenix.svc.cluster.local
