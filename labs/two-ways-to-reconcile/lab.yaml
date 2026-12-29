@@ -4,12 +4,12 @@ title: "Compare Argo CD and Flux GitOps reconciliation end-to-end (CGOA/CAPA)"
 track: certification
 level: intermediate
 hours: "5-7"
-status: planned
+status: ready
 language: yaml
 needs:
   docker: true
   kind: true
-  vcluster: true
+  vcluster: false
   lima: false
   kwok: false
   ram_gb: 5

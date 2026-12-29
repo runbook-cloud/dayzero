@@ -1,0 +1,12 @@
+# TODO: Define a Flux GitRepository (phoenix-gitops) and Kustomization
+# (phoenix-flux) in flux-system with interval 10s, prune: true, and wait: true.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: phoenix-gitops
+  namespace: flux-system
+spec:
+  interval: 10m
+  url: http://gitea.gitops-git.svc.cluster.local:3000/ledger/phoenix-gitops.git
+  ref:
+    branch: main

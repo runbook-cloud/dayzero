@@ -81,7 +81,7 @@
 | 19 | `metrics-that-answer-questions` | Ready | PASS | Pending push | ~695 MiB | `kind` + Prometheus `v3.17.0` (`kubernetes_sd_configs`, PromQL, rules) + Alertmanager `v0.35.1` |
 | 20 | `one-request-many-signals` | Ready | PASS | Pending push | ~677 MiB | `kind` + OTel Collector `v0.167.0` (`traces`/`metrics`/`logs`, W3C `traceparent`, PII redaction) |
 | 21 | `jobs-as-graphs` | Ready | PASS | Pending push | ~1.36 GiB | `kind` + Argo Workflows `v4.1.8` (DAG/`withParam`) + Argo Events `v1.9.14` (JetStream) |
-| 22 | `two-ways-to-reconcile` | Planned | - | - | - | - |
+| 22 | `two-ways-to-reconcile` | Ready | PASS | Pending push | ~1.55 GiB | `kind` + Gitea `v28.5.0-rootless` + Argo CD `v3.6.7` + Flux `v2.10.2` (Kustomize, drift self-heal) |
 | 23 | `trust-between-services` | Planned | - | - | - | - |
 | 24 | `traffic-under-control` | Planned | - | - | - | - |
 | 25 | `network-with-identity` | Planned | - | - | - | - |

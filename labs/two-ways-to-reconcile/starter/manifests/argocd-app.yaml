@@ -1,0 +1,17 @@
+# TODO: Configure the Argo CD Application to sync overlays/argocd from
+# http://gitea.gitops-git.svc.cluster.local:3000/ledger/phoenix-gitops.git
+# into namespace phoenix-argocd with automated prune and selfHeal enabled.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: phoenix-argocd
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: http://gitea.gitops-git.svc.cluster.local:3000/ledger/phoenix-gitops.git
+    targetRevision: main
+    path: overlays/argocd
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: phoenix-argocd
