@@ -1,0 +1,17 @@
+# TODO: configure health_check extension (:13133), otlp receiver (4317/4318),
+# memory_limiter (first), resource/env (deployment.environment.name=production),
+# attributes/redact_pii (customer.email -> [REDACTED]), batch processor,
+# otlphttp/sink exporter (http://wren-otlp-sink.observability.svc.cluster.local:4318, encoding: json),
+# and traces/metrics/logs pipelines.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+exporters:
+  debug: {}
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug]

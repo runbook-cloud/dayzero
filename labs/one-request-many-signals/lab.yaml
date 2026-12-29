@@ -4,7 +4,7 @@ title: "Build end-to-end OpenTelemetry SDK and Collector pipelines (OTCA)"
 track: certification
 level: intermediate
 hours: "6-8"
-status: planned
+status: ready
 language: mixed
 needs:
   docker: true

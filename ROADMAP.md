@@ -79,7 +79,7 @@
 | 17 | `store-that-survives` | Ready | PASS | Pending push | ~27 MiB footprint (~196 MiB race test) | Pure Go crash-safe KV store (`wren-kv`), CRC32 WAL + fsync, torn-tail recovery, atomic snapshots |
 | 18 | `clusters-as-code` | Ready | PASS | Pending push | ~614 MiB | `kind` + OpenTofu (`modules/tenant`, `tofu test` mocks, isolated state, drift remediation) |
 | 19 | `metrics-that-answer-questions` | Ready | PASS | Pending push | ~695 MiB | `kind` + Prometheus `v3.17.0` (`kubernetes_sd_configs`, PromQL, rules) + Alertmanager `v0.35.1` |
-| 20 | `one-request-many-signals` | Planned | - | - | - | - |
+| 20 | `one-request-many-signals` | Ready | PASS | Pending push | ~677 MiB | `kind` + OTel Collector `v0.167.0` (`traces`/`metrics`/`logs`, W3C `traceparent`, PII redaction) |
 | 21 | `jobs-as-graphs` | Planned | - | - | - | - |
 | 22 | `two-ways-to-reconcile` | Planned | - | - | - | - |
 | 23 | `trust-between-services` | Planned | - | - | - | - |

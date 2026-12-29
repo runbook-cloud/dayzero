@@ -1,0 +1,53 @@
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 256
+    spike_limit_mib: 64
+  resource/env:
+    attributes:
+      - key: deployment.environment.name
+        value: production
+        action: upsert
+  attributes/redact_pii:
+    actions:
+      - key: customer.email
+        value: "[REDACTED]"
+        action: update
+  batch:
+    timeout: 1s
+    send_batch_size: 64
+
+exporters:
+  otlphttp/sink:
+    endpoint: http://wren-otlp-sink.observability.svc.cluster.local:4318
+    encoding: json
+    tls:
+      insecure: true
+
+service:
+  extensions: [health_check]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, resource/env, attributes/redact_pii, batch]
+      exporters: [otlphttp/sink]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, resource/env, batch]
+      exporters: [otlphttp/sink]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, resource/env, attributes/redact_pii, batch]
+      exporters: [otlphttp/sink]
