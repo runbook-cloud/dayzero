@@ -4,7 +4,7 @@ title: "Provision and test local Kubernetes clusters as code with OpenTofu"
 track: extended
 level: intermediate
 hours: "4-6"
-status: planned
+status: ready
 language: hcl
 needs:
   docker: true
