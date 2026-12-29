@@ -1,0 +1,12 @@
+# TODO: Configure app.title, organization.name, backend.baseUrl, and catalog.locations.
+app:
+  title: Starter Portal
+organization:
+  name: Ledger
+backend:
+  listen:
+    port: 7007
+catalog:
+  locations:
+    - type: file
+      target: ./catalog/entities.yaml

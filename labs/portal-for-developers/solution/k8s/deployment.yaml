@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wren-portal
+  namespace: wren-portal
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: wren-portal
+  template:
+    metadata:
+      labels:
+        app: wren-portal
+    spec:
+      terminationGracePeriodSeconds: 2
+      containers:
+        - name: portal
+          image: __IMAGE__
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 7007
+          readinessProbe:
+            httpGet:
+              path: /healthcheck
+              port: 7007
+            initialDelaySeconds: 1
+            periodSeconds: 2
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              memory: 192Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wren-portal
+  namespace: wren-portal
+spec:
+  type: NodePort
+  selector:
+    app: wren-portal
+  ports:
+    - port: 7007
+      targetPort: 7007
+      nodePort: 30707

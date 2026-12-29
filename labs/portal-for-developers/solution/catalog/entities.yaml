@@ -1,0 +1,56 @@
+apiVersion: backstage.io/v1alpha1
+kind: Domain
+metadata:
+  name: payments
+  description: Core Ledger payment processing domain
+spec:
+  owner: group:default/platform-eng
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: phoenix
+  description: Phoenix payments and checkout system
+spec:
+  owner: group:default/platform-eng
+  domain: payments
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: phoenix-checkout
+  description: Checkout orchestration service
+  annotations:
+    backstage.io/kubernetes-id: phoenix-checkout
+    backstage.io/techdocs-ref: dir:.
+spec:
+  type: service
+  lifecycle: production
+  owner: group:default/platform-eng
+  system: phoenix
+  providesApis:
+    - phoenix-checkout-api
+  dependsOn:
+    - resource:default/phoenix-ledger-db
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: phoenix-checkout-api
+  description: Checkout HTTP API
+spec:
+  type: openapi
+  lifecycle: production
+  owner: group:default/platform-eng
+  system: phoenix
+---
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: phoenix-ledger-db
+  description: Primary PostgreSQL ledger database
+spec:
+  type: database
+  lifecycle: production
+  owner: group:default/platform-eng
+  system: phoenix

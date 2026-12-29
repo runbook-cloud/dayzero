@@ -1,0 +1,11 @@
+# TODO: Define Domain (payments), System (phoenix), Component (phoenix-checkout),
+# API (phoenix-checkout-api), and Resource (phoenix-ledger-db) with required
+# annotations (backstage.io/kubernetes-id, backstage.io/techdocs-ref) and relations.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: phoenix-checkout
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/platform-eng

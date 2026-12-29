@@ -4,7 +4,7 @@ title: "Configure, extend, and deploy a Backstage developer portal (CBA)"
 track: certification
 level: intermediate
 hours: "6-8"
-status: planned
+status: ready
 language: typescript
 needs:
   docker: true
@@ -14,8 +14,7 @@ needs:
   kwok: false
   ram_gb: 7
   tools:
-    - node
-    - yarn
+    - docker
     - kind
     - kubectl
 test_timeout: 10m

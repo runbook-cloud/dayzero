@@ -1,0 +1,21 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: phoenix-service-template
+  title: New Ledger Phoenix Service
+  description: Golden-path template for a production-ready Phoenix microservice
+spec:
+  owner: group:default/platform-eng
+  type: service
+  parameters:
+    - title: Service Metadata
+      required:
+        - name
+        - owner
+  steps:
+    - id: fetch
+      name: Fetch Skeleton
+      action: fetch:template
+    - id: register
+      name: Register Catalog Entity
+      action: catalog:register
