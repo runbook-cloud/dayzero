@@ -1,0 +1,11 @@
+# TODO: Change trafficPolicy.tls.mode to ISTIO_MUTUAL.
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: phoenix-payments
+  namespace: phoenix
+spec:
+  host: phoenix-payments.phoenix.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: DISABLE

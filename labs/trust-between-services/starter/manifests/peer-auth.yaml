@@ -1,0 +1,11 @@
+# TODO: Change mtls.mode to STRICT to reject plaintext traffic in phoenix.
+# Also add manifests/request-auth.yaml (RequestAuthentication) and
+# manifests/authz-policy.yaml (AuthorizationPolicy) for phoenix-payments.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: phoenix
+spec:
+  mtls:
+    mode: PERMISSIVE

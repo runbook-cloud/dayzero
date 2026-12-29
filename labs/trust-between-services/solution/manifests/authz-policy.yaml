@@ -1,0 +1,30 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: phoenix-payments-allow
+  namespace: phoenix
+spec:
+  selector:
+    matchLabels:
+      app: phoenix-payments
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - cluster.local/ns/phoenix/sa/phoenix-api
+            requestPrincipals:
+              - https://auth.ledger.example/*
+      to:
+        - operation:
+            methods:
+              - GET
+              - POST
+            paths:
+              - /charges
+    - to:
+        - operation:
+            methods:
+              - GET
+            paths:
+              - /healthz

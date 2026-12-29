@@ -82,7 +82,7 @@
 | 20 | `one-request-many-signals` | Ready | PASS | Pending push | ~677 MiB | `kind` + OTel Collector `v0.167.0` (`traces`/`metrics`/`logs`, W3C `traceparent`, PII redaction) |
 | 21 | `jobs-as-graphs` | Ready | PASS | Pending push | ~1.36 GiB | `kind` + Argo Workflows `v4.1.8` (DAG/`withParam`) + Argo Events `v1.9.14` (JetStream) |
 | 22 | `two-ways-to-reconcile` | Ready | PASS | Pending push | ~1.55 GiB | `kind` + Gitea `v28.5.0-rootless` + Argo CD `v3.6.7` + Flux `v2.10.2` (Kustomize, drift self-heal) |
-| 23 | `trust-between-services` | Planned | - | - | - | - |
+| 23 | `trust-between-services` | Ready | PASS | Pending push | ~958 MiB | `kind` + Istio `1.32.2` (`base`/`istiod` Helm), `STRICT` mTLS, JWT `RequestAuthentication`, L7 `AuthorizationPolicy` |
 | 24 | `traffic-under-control` | Planned | - | - | - | - |
 | 25 | `network-with-identity` | Planned | - | - | - | - |
 | 26 | `two-clusters-one-network` | Planned | - | - | - | - |

@@ -1,0 +1,12 @@
+apiVersion: security.istio.io/v1
+kind: RequestAuthentication
+metadata:
+  name: phoenix-payments-jwt
+  namespace: phoenix
+spec:
+  selector:
+    matchLabels:
+      app: phoenix-payments
+  jwtRules:
+    - issuer: https://auth.ledger.example
+      jwksUri: http://jwks-server.unmeshed.svc.cluster.local:8080/jwks.json
