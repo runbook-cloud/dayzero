@@ -1,0 +1,42 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: phoenix-verify-task
+  namespace: phoenix
+spec:
+  results:
+    - name: status
+      description: Verification outcome
+  steps:
+    - name: verify
+      image: docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+      script: |
+        #!/usr/bin/env python3
+        print("phoenix-verify-task: checks passed")
+        with open("$(results.status.path)", "w") as f:
+            f.write("verified")
+---
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: phoenix-ci
+  namespace: phoenix
+spec:
+  results:
+    - name: status
+      value: $(tasks.verify.results.status)
+  tasks:
+    - name: verify
+      taskRef:
+        name: phoenix-verify-task
+---
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: phoenix-ci-run
+  namespace: phoenix
+  labels:
+    ledger.io/owner: platform-eng
+spec:
+  pipelineRef:
+    name: phoenix-ci

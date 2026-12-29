@@ -1,0 +1,13 @@
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sLedgerLabels
+metadata:
+  name: require-ledger-owner
+spec:
+  match:
+    kinds:
+      - apiGroups: [""]
+        kinds: ["Pod"]
+    namespaces:
+      - phoenix
+  parameters:
+    label: "ledger.io/owner"

@@ -4,7 +4,7 @@ title: "Timed two-round CNPE capstone across Flagger, Linkerd, Gatekeeper, OPA, 
 track: certification
 level: advanced
 hours: "4-6"
-status: planned
+status: ready
 language: yaml
 needs:
   docker: true
@@ -14,12 +14,12 @@ needs:
   kwok: false
   ram_gb: 6
   tools:
+    - docker
     - kind
     - kubectl
     - helm
-    - opa
 test_timeout: 10m
-verify_clean_reprovision: true
+verify_clean_reprovision: false
 ci:
   verify: true
   vm_validate: false

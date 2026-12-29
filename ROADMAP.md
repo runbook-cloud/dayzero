@@ -89,7 +89,7 @@
 | 27 | `rules-that-enforce-themselves` | Ready | PASS | Pending push | ~1.13 GiB | `kind` + Kyverno `v1.20.0` (`ValidatingPolicy`, `PolicyException`, `MutatingPolicy`, `GeneratingPolicy`, `DeletingPolicy`, `kyverno test`) |
 | 28 | `portal-for-developers` | Ready | PASS | Pending push | ~613 MiB | `kind` + Node 24 TypeScript `wren-portal` (layered `app-config`, Backstage catalog/relations, `wren-readiness` plugin) |
 | 29 | `self-service-platform` | Ready | PASS | Pending push | ~938 MiB | `kind` + API audit log + Flux `v2.10.2` + PSA/RBAC/StorageClass + CEL `PlatformApp` CRD + FinOps/DORA + 5-fault drill |
-| 30 | `tools-you-have-never-used` | Planned | - | - | - | - |
+| 30 | `tools-you-have-never-used` | Ready | PASS | Pending push | ~1.04 GiB (R1) / ~983 MiB (R2) | 2-round CNPE capstone: Gatekeeper/OPA/Tekton (R1) + Istio/Flagger/Prometheus (R2) |
 
 ### Must test on Mac
 

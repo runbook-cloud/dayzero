@@ -1,0 +1,27 @@
+apiVersion: flagger.app/v1beta1
+kind: Canary
+metadata:
+  name: phoenix-api
+  namespace: phoenix
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: phoenix-api
+  service:
+    port: 8080
+    targetPort: 8080
+    portName: http
+  analysis:
+    interval: 10s
+    threshold: 2
+    maxWeight: 50
+    stepWeight: 25
+    metrics:
+      - name: prometheus-up
+        templateRef:
+          name: prometheus-up
+          namespace: phoenix
+        thresholdRange:
+          min: 0.99
+        interval: 10s

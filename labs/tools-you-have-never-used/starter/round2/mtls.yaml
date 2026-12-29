@@ -1,0 +1,10 @@
+# TODO (Round 2): Define PeerAuthentication STRICT mTLS, Flagger MetricTemplate,
+# and Flagger Canary for phoenix-api in namespace phoenix.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: phoenix
+spec:
+  mtls:
+    mode: PERMISSIVE
