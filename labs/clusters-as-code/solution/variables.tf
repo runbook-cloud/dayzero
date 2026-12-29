@@ -1,10 +1,10 @@
 variable "kubeconfig_path" {
   type        = string
-  description = "Path to the isolated lab kubeconfig (must never be ~/.kube/config)."
+  description = "Path to the isolated lab kubeconfig (must never point to the user default kubeconfig)."
 
   validation {
     condition     = length(trimspace(var.kubeconfig_path)) > 0 && !endswith(var.kubeconfig_path, "/.kube/config")
-    error_message = "kubeconfig_path must be non-empty and must not point to ~/.kube/config."
+    error_message = "kubeconfig_path must be non-empty and must not point to the user default kubeconfig."
   }
 }
 
