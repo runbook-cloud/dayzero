@@ -1,0 +1,4 @@
+# TODO: Author argoproj.io/v1alpha1 EventBus/default (jetstream, replicas: 1),
+# EventSource/phoenix-webhook (port 12000, POST /settlement), and
+# Sensor/phoenix-settlement-sensor triggering WorkflowTemplate/phoenix-settlement-dag
+# with body.batch_id injected as spec.arguments.parameters.0.value.

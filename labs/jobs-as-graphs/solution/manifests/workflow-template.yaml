@@ -1,0 +1,109 @@
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: phoenix-settlement-dag
+  namespace: phoenix
+spec:
+  serviceAccountName: phoenix-workflow-sa
+  entrypoint: settlement-dag
+  arguments:
+    parameters:
+      - name: batch_id
+        value: "batch-001"
+  templates:
+    - name: settlement-dag
+      inputs:
+        parameters:
+          - name: batch_id
+            value: "{{workflow.parameters.batch_id}}"
+      dag:
+        tasks:
+          - name: fanout-shards
+            template: emit-shards
+          - name: process-shard
+            dependencies: [fanout-shards]
+            template: run-shard
+            arguments:
+              parameters:
+                - name: batch_id
+                  value: "{{inputs.parameters.batch_id}}"
+                - name: shard
+                  value: "{{item}}"
+            withParam: "{{tasks.fanout-shards.outputs.parameters.shards}}"
+          - name: aggregate
+            dependencies: [process-shard]
+            template: combine-results
+            arguments:
+              parameters:
+                - name: batch_id
+                  value: "{{inputs.parameters.batch_id}}"
+                - name: results
+                  value: "{{tasks.process-shard.outputs.parameters.result}}"
+
+    - name: emit-shards
+      container:
+        image: docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+        command: ["python3", "-c"]
+        args:
+          - |
+            import json
+            with open("/tmp/shards.json", "w") as f:
+                json.dump(["us-east", "eu-west", "ap-south"], f)
+      outputs:
+        parameters:
+          - name: shards
+            valueFrom:
+              path: /tmp/shards.json
+
+    - name: run-shard
+      retryStrategy:
+        limit: 2
+        retryPolicy: Always
+      inputs:
+        parameters:
+          - name: batch_id
+          - name: shard
+      container:
+        image: docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+        env:
+          - name: BATCH_ID
+            value: "{{inputs.parameters.batch_id}}"
+          - name: SHARD
+            value: "{{inputs.parameters.shard}}"
+        command: ["python3", "-c"]
+        args:
+          - |
+            import os
+            val = f"{os.environ['BATCH_ID']}:{os.environ['SHARD']}:ok"
+            with open("/tmp/result.txt", "w") as f:
+                f.write(val)
+      outputs:
+        parameters:
+          - name: result
+            valueFrom:
+              path: /tmp/result.txt
+
+    - name: combine-results
+      inputs:
+        parameters:
+          - name: batch_id
+          - name: results
+      container:
+        image: docker.io/library/python:3.13-alpine@sha256:2dafa4c95926379dcc636436837cce19e084c7c42cf65f141e011529febca06e
+        env:
+          - name: BATCH_ID
+            value: "{{inputs.parameters.batch_id}}"
+          - name: RESULTS
+            value: "{{inputs.parameters.results}}"
+        command: ["python3", "-c"]
+        args:
+          - |
+            import os
+            summary = f"batch={os.environ['BATCH_ID']} results={os.environ['RESULTS']}"
+            with open("/tmp/summary.txt", "w") as f:
+                f.write(summary)
+      outputs:
+        parameters:
+          - name: summary
+            valueFrom:
+              path: /tmp/summary.txt

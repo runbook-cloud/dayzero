@@ -1,0 +1,5 @@
+# TODO: Author argoproj.io/v1alpha1 WorkflowTemplate/phoenix-settlement-dag
+# in namespace phoenix with DAG tasks:
+# 1. fanout-shards -> outputs JSON list ["us-east","eu-west","ap-south"]
+# 2. process-shard -> withParam fan-out + retryStrategy -> outputs result
+# 3. aggregate -> depends on process-shard -> outputs summary containing batch_id and all shards

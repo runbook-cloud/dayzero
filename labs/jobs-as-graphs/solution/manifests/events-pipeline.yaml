@@ -1,0 +1,70 @@
+apiVersion: argoproj.io/v1alpha1
+kind: EventBus
+metadata:
+  name: default
+  namespace: phoenix
+spec:
+  jetstream:
+    version: latest
+    replicas: 1
+    streamConfig: |
+      maxMsgs: 100000
+      maxAge: 24h
+      maxBytes: 256MB
+      replicas: 1
+      duplicates: 300s
+      retention: 0
+---
+apiVersion: argoproj.io/v1alpha1
+kind: EventSource
+metadata:
+  name: phoenix-webhook
+  namespace: phoenix
+spec:
+  service:
+    ports:
+      - port: 12000
+        targetPort: 12000
+  webhook:
+    settlement:
+      port: "12000"
+      endpoint: /settlement
+      method: POST
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: phoenix-settlement-sensor
+  namespace: phoenix
+spec:
+  template:
+    serviceAccountName: phoenix-workflow-sa
+  dependencies:
+    - name: settlement-dep
+      eventSourceName: phoenix-webhook
+      eventName: settlement
+  triggers:
+    - template:
+        name: trigger-settlement-dag
+        k8s:
+          operation: create
+          source:
+            resource:
+              apiVersion: argoproj.io/v1alpha1
+              kind: Workflow
+              metadata:
+                generateName: settlement-evt-
+                namespace: phoenix
+              spec:
+                serviceAccountName: phoenix-workflow-sa
+                workflowTemplateRef:
+                  name: phoenix-settlement-dag
+                arguments:
+                  parameters:
+                    - name: batch_id
+                      value: "placeholder"
+          parameters:
+            - src:
+                dependencyName: settlement-dep
+                dataKey: body.batch_id
+              dest: spec.arguments.parameters.0.value
