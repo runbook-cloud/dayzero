@@ -4,7 +4,7 @@ title: "Write a reverse proxy with rate limiting, retries, and circuit breaking"
 track: extended
 level: intermediate
 hours: "4-6"
-status: planned
+status: ready
 language: go
 needs:
   docker: false
